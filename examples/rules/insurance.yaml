@@ -1,0 +1,24 @@
+# Validation policy for examples/insurance_policy.py.
+# severity: reject | block (default, sends to review) | warn (recorded only)
+rules:
+  - name: premium_math
+    when: present(net_premium) and present(gst) and present(total_premium)
+    require: diff(net_premium + gst, total_premium) <= 1
+    field: total_premium
+    message: Total premium must equal net premium plus GST (within 1)
+
+  - name: idv_for_motor
+    when: insurance_type == 'Motor'
+    require: present(idv) and idv > 0
+    field: idv
+    message: Motor policies must print an IDV
+
+  - name: period_order
+    when: present(start_date) and present(end_date)
+    require: end_date > start_date
+    severity: reject
+
+  - name: one_year_term
+    judge: The policy period printed on the document is one year.
+    field: end_date
+    severity: warn

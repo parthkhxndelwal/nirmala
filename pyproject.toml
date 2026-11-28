@@ -1,0 +1,89 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "nirmala"
+dynamic = ["version"]
+description = "Grounded, verifiable document extraction: PDFs in, typed Pydantic models and an auditable verdict out."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.10"
+authors = [{ name = "Parth Khandelwal" }]
+keywords = ["pdf", "extraction", "llm", "pydantic", "document-ai", "ocr", "verification", "opencode"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Text Processing",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Typing :: Typed",
+]
+dependencies = [
+  "pydantic>=2.6",
+  "pdfplumber>=0.10",
+  "pypdfium2>=4.20",
+  "pillow>=10",
+]
+
+[project.optional-dependencies]
+yaml = ["pyyaml>=6"]
+all = ["pyyaml>=6"]
+dev = [
+  "pytest>=8",
+  "pytest-asyncio>=0.23",
+  "pyyaml>=6",
+  "fpdf2>=2.7",
+  "pypdf>=4",
+  "ruff>=0.6",
+  "mypy>=1.10",
+  "build>=1.2",
+  "twine>=5",
+]
+docs = ["mkdocs-material>=9.5", "mkdocstrings[python]>=0.25"]
+
+[project.urls]
+Homepage = "https://nirmala.parth.engineer"
+Documentation = "https://nirmala.parth.engineer/docs/"
+Repository = "https://github.com/parthkhxndelwal/nirmala"
+Issues = "https://github.com/parthkhxndelwal/nirmala/issues"
+Changelog = "https://github.com/parthkhxndelwal/nirmala/blob/main/CHANGELOG.md"
+
+[project.scripts]
+nirmala = "nirmala.cli:main"
+
+[tool.hatch.version]
+path = "src/nirmala/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/nirmala"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/nirmala", "tests", "README.md", "LICENSE", "NOTICE", "CHANGELOG.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = ["opencode: needs a signed-in local opencode install (deselected by default)"]
+addopts = "-m 'not opencode'"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+ignore = ["E501", "UP007"]
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
+warn_unused_ignores = true
