@@ -84,6 +84,10 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 8
 .badge b{font-weight:500;color:var(--on-accent);background:var(--accent);border-radius:9999px;padding:1px 8px;font-size:12px}
 h1{font-size:clamp(42px,7.4vw,76px);line-height:1.02;letter-spacing:-.045em;font-weight:500;color:var(--ink);margin:26px auto 0;max-width:14ch;text-wrap:balance}
 h1 em{font-style:normal;color:var(--accent)}
+h1{max-width:18ch}
+h1 .typed{display:block;min-height:2.04em}
+h1 .caret{display:inline-block;width:.06em;height:.82em;margin-left:.06em;background:var(--accent);vertical-align:-.04em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
 .lede{color:var(--muted);font-size:17.5px;line-height:30px;max-width:60ch;margin:0 auto;padding:22px 24px;text-wrap:pretty}
 .lede b{color:var(--text);font-weight:500}
 .hero-band{border-top:.8px solid var(--line-soft);border-bottom:.8px solid var(--line-soft);margin-top:30px}
@@ -276,7 +280,7 @@ footer{border-top:.8px solid var(--line-soft)}
 
   <section class="hero">
     <a class="badge" href="https://github.com/parthkhxndelwal/nirmala"><b>v0.1.0</b> Open source · Apache-2.0 · Python 3.10+</a>
-    <h1>PDF extraction that <em>checks its own work.</em></h1>
+    <h1 aria-label="Turn any PDF into data you can check: insurance policies, invoices, bank statements and KYC records.">Turn any PDF into <span class="typed" aria-hidden="true"><em id="typed">verified policy records.</em><span class="caret"></span></span></h1>
     <div class="hero-band">
       <p class="lede">nirmala pulls Pydantic models out of messy real-world PDFs, then <b>proves every value against the page</b> and your own rules, so each record arrives marked <b>approve</b>, <b>review</b> or <b>reject</b>, with the reasons attached.</p>
     </div>
@@ -454,6 +458,22 @@ pipe = nirmala.<span class="t-f">Pipeline</span>(
 </footer>
 
 <script>
+(() => {
+  // hero: type, pause, delete, next
+  const el = document.getElementById('typed');
+  const phrases = ['verified policy records.', 'checked invoice data.', 'clean bank transactions.', 'reviewed KYC records.'];
+  if (el && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let p = 0, n = phrases[0].length, del = true;
+    const tick = () => {
+      const s = phrases[p];
+      if (del) { n--; if (n <= 0) { del = false; p = (p + 1) % phrases.length; } }
+      else { n++; if (n >= phrases[p].length) { el.textContent = phrases[p]; del = true; return setTimeout(tick, 2200); } }
+      el.textContent = (del ? s : phrases[p]).slice(0, Math.max(n, 0));
+      setTimeout(tick, del ? 28 : 55);
+    };
+    setTimeout(tick, 2400);
+  }
+})();
 (() => {
   const tabs = document.querySelectorAll('.tab');
   tabs.forEach(t => t.addEventListener('click', () => {
