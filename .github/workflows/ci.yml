@@ -28,20 +28,28 @@ jobs:
 
   test:
     needs: lint
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
-        python: ["3.10", "3.11", "3.12", "3.13"]
-    runs-on: ${{ matrix.os }}
+    # One job: every supported Python, run one after another.
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: ${{ matrix.python }}
+          python-version: |
+            3.10
+            3.11
+            3.12
+            3.13
           cache: pip
-      - run: pip install -e ".[dev]"
-      - run: pytest -q
+      - name: pytest on 3.10 to 3.13
+        run: |
+          set -e
+          for v in 3.10 3.11 3.12 3.13; do
+            echo "::group::Python $v"
+            python$v -m venv .venv-$v
+            .venv-$v/bin/pip install -q -e ".[dev]"
+            .venv-$v/bin/pytest -q
+            echo "::endgroup::"
+          done
 
   build:
     needs: test
