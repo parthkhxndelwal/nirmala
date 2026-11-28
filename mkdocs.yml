@@ -8,6 +8,8 @@ copyright: Apache-2.0 · Parth Khandelwal
 
 theme:
   name: material
+  logo: assets/logo.svg
+  favicon: assets/favicon.svg
   font:
     text: Geist
     code: Geist Mono
