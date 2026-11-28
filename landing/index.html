@@ -9,43 +9,48 @@
 <meta property="og:description" content="PDFs in. Typed Pydantic models and an auditable approve / review / reject verdict out.">
 <meta property="og:url" content="https://nirmala.parth.engineer/">
 <meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7f7f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0c0e" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f7f7f8; --surface:#f7f7f8; --raised:#ffffff; --line:#d6dade; --line-soft:rgba(214,218,222,.5);
+  --bg:#f7f7f8; --surface:#f7f7f8; --raised:#ffffff; --paper:#ffffff; --line:#d6dade; --line-soft:rgba(214,218,222,.6);
   --ink:#0f172a; --text:#0a0a0a; --muted:#55566a; --faint:#696a78;
-  --accent:#6c47ff; --accent-soft:rgba(108,71,255,.08); --accent-line:rgba(99,102,241,.15);
+  --accent:#6c47ff; --accent-ink:#5a35f0; --accent-soft:rgba(108,71,255,.09); --accent-mark:rgba(108,71,255,.16); --accent-line:rgba(99,102,241,.15);
   --btn:#0a0a0a; --btn-ink:#fff; --panel:#3c3c3f; --panel-ink:#f4f4f5; --panel-line:rgba(255,255,255,.12);
-  --ok:#0f9d58; --warn:#c77700; --bad:#d93025;
-  --code-bg:#ffffff; --k:#7e3ced; --s:#00a99a; --c:#64758b; --f:#2252d9; --n:#0885c7;
+  --ok:#0b7a43; --warn:#9a5b00; --bad:#c0261b;
+  --code-bg:#ffffff; --k:#7e3ced; --s:#00806f; --c:#5f6b7d; --f:#2252d9; --n:#0270ad;
   --rail:32px; --max:1080px;
+  --ease:cubic-bezier(.16,1,.3,1); --on-accent:#fff;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0c0c0e; --surface:#111114; --raised:#16161a; --line:#2a2b31; --line-soft:rgba(42,43,49,.6);
+  --bg:#0c0c0e; --surface:#111114; --raised:#16161a; --paper:#18181c; --line:#2a2b31; --line-soft:rgba(42,43,49,.7);
   --ink:#f4f4f6; --text:#f4f4f6; --muted:#a6a7b3; --faint:#8d8e9a;
-  --accent:#9b84ff; --accent-soft:rgba(155,132,255,.1); --accent-line:rgba(155,132,255,.2);
+  --accent:#9b84ff; --on-accent:#0c0c0e; --accent-ink:#b3a1ff; --accent-soft:rgba(155,132,255,.1); --accent-mark:rgba(155,132,255,.22); --accent-line:rgba(155,132,255,.2);
   --btn:#f4f4f6; --btn-ink:#0a0a0a; --panel:#1b1b1f; --panel-ink:#f4f4f5; --panel-line:rgba(255,255,255,.08);
-  --code-bg:#121216; --k:#b794ff; --s:#3fd1c0; --c:#7c8597; --f:#7aa2ff; --n:#56c1f2;
+  --ok:#3fc28a; --warn:#e0a54a; --bad:#ff7a6e;
+  --code-bg:#121216; --k:#b794ff; --s:#3fd1c0; --c:#8a93a4; --f:#7aa2ff; --n:#56c1f2;
 }}
 :root[data-theme="dark"]{
-  --bg:#0c0c0e; --surface:#111114; --raised:#16161a; --line:#2a2b31; --line-soft:rgba(42,43,49,.6);
+  --bg:#0c0c0e; --surface:#111114; --raised:#16161a; --paper:#18181c; --line:#2a2b31; --line-soft:rgba(42,43,49,.7);
   --ink:#f4f4f6; --text:#f4f4f6; --muted:#a6a7b3; --faint:#8d8e9a;
-  --accent:#9b84ff; --accent-soft:rgba(155,132,255,.1); --accent-line:rgba(155,132,255,.2);
+  --accent:#9b84ff; --on-accent:#0c0c0e; --accent-ink:#b3a1ff; --accent-soft:rgba(155,132,255,.1); --accent-mark:rgba(155,132,255,.22); --accent-line:rgba(155,132,255,.2);
   --btn:#f4f4f6; --btn-ink:#0a0a0a; --panel:#1b1b1f; --panel-ink:#f4f4f5; --panel-line:rgba(255,255,255,.08);
-  --code-bg:#121216; --k:#b794ff; --s:#3fd1c0; --c:#7c8597; --f:#7aa2ff; --n:#56c1f2;
+  --ok:#3fc28a; --warn:#e0a54a; --bad:#ff7a6e;
+  --code-bg:#121216; --k:#b794ff; --s:#3fd1c0; --c:#8a93a4; --f:#7aa2ff; --n:#56c1f2;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--bg);color-scheme:light dark;scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:"Geist",system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{background:var(--bg);color-scheme:light dark;scroll-behavior:smooth;scrollbar-color:var(--line) transparent}
+body{background:var(--bg);color:var(--text);font-family:"Geist",system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;font-variant-numeric:tabular-nums}
 a{color:inherit;text-decoration:none}
 code,pre,.mono{font-family:"Geist Mono",ui-monospace,monospace}
-::selection{background:var(--accent);color:#fff}
+::selection{background:var(--accent);color:var(--on-accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+pre::-webkit-scrollbar{height:8px}pre::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px}
 
-/* frame: centred column with hatched rails, like parth.engineer */
 .frame{position:relative;max-width:calc(var(--max) + 2*var(--rail));margin:0 auto;padding:0 var(--rail)}
 .frame::before,.frame::after{content:"";position:absolute;top:0;bottom:0;width:var(--rail);
   background-image:linear-gradient(45deg,var(--line) 12.5%,transparent 0,transparent 50%,var(--line) 0,var(--line) 62.5%,transparent 0,transparent);
@@ -54,162 +59,193 @@ code,pre,.mono{font-family:"Geist Mono",ui-monospace,monospace}
 .frame::after{right:0;border-left:.8px solid var(--line)}
 .col{border-left:.8px solid var(--line-soft);border-right:.8px solid var(--line-soft)}
 .rule{border-top:.8px solid var(--line-soft)}
-.pad{padding:0 32px}
 
-/* nav */
-header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:.8px solid var(--line-soft)}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:.8px solid var(--line-soft)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:calc(var(--max) + 2*var(--rail));margin:0 auto;padding:0 20px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.3px;font-size:17px}
 .brand svg{width:26px;height:26px}
-.pill{display:flex;align-items:center;gap:4px;border:.8px solid var(--line);border-radius:9999px;padding:4px;background:var(--surface)}
+.pill{display:flex;align-items:center;gap:2px;border:.8px solid var(--line);border-radius:9999px;padding:4px;background:var(--surface)}
 .pill a{font-size:14px;color:var(--muted);padding:6px 12px;border-radius:9999px;transition:color .15s,background .15s}
 .pill a:hover{color:var(--text);background:var(--accent-soft)}
 .pill a.btn,.pill a.btn:hover{color:var(--btn-ink);background:var(--btn);margin-left:4px}
-.btn{display:inline-flex;align-items:center;gap:8px;background:var(--btn);color:var(--btn-ink);font-size:14px;font-weight:500;padding:8px 14px;border-radius:24px;border:0;cursor:pointer;transition:transform .15s,opacity .15s}
-.btn:hover{transform:translateY(-1px);opacity:.92}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--btn);color:var(--btn-ink);font-size:14px;font-weight:500;padding:9px 16px;border-radius:24px;border:0;cursor:pointer;transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px -6px rgba(0,0,0,.35)}
 .btn.ghost{background:transparent;color:var(--text);border:.8px solid var(--line)}
+.btn.ghost:hover{box-shadow:none;border-color:var(--faint)}
 .btn svg{width:16px;height:16px}
 .icons{display:flex;gap:6px;background:var(--btn);border-radius:9999px;padding:6px 10px}
 .icons a{color:var(--btn-ink);display:grid;place-items:center;width:24px;height:24px;opacity:.9}
+.icons a:hover{opacity:1}
 .icons svg{width:16px;height:16px}
 
-/* hero */
-.hero{text-align:center;padding:72px 0 0}
-.badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);border:.8px solid var(--line);border-radius:9999px;padding:5px 12px 5px 6px;background:var(--surface)}
-.badge b{font-weight:500;color:#fff;background:var(--accent);border-radius:9999px;padding:1px 8px;font-size:12px}
-h1{font-size:clamp(40px,7vw,68px);line-height:1.04;letter-spacing:clamp(-1.5px,-.05em,-3px);font-weight:500;color:var(--ink);margin:28px auto 0;max-width:15ch}
+.hero{text-align:center;padding:64px 0 0}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);border:.8px solid var(--line);border-radius:9999px;padding:5px 12px 5px 6px;background:var(--surface);transition:border-color .2s}
+.badge:hover{border-color:var(--faint)}
+.badge b{font-weight:500;color:var(--on-accent);background:var(--accent);border-radius:9999px;padding:1px 8px;font-size:12px}
+h1{font-size:clamp(42px,7.4vw,76px);line-height:1.02;letter-spacing:-.045em;font-weight:500;color:var(--ink);margin:26px auto 0;max-width:14ch;text-wrap:balance}
 h1 em{font-style:normal;color:var(--accent)}
-.lede{color:var(--muted);font-size:17px;line-height:32px;max-width:62ch;margin:0 auto;padding:20px 24px}
-.hero-band{border-top:.8px solid var(--line-soft);border-bottom:.8px solid var(--line-soft);margin-top:28px}
+.lede{color:var(--muted);font-size:17.5px;line-height:30px;max-width:60ch;margin:0 auto;padding:22px 24px;text-wrap:pretty}
+.lede b{color:var(--text);font-weight:500}
+.hero-band{border-top:.8px solid var(--line-soft);border-bottom:.8px solid var(--line-soft);margin-top:30px}
 .ctas{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:24px}
-.install{display:inline-flex;align-items:center;gap:12px;font-family:"Geist Mono",monospace;font-size:14px;border:.8px solid var(--line);background:var(--raised);border-radius:12px;padding:10px 10px 10px 16px}
+.install{display:inline-flex;align-items:center;gap:12px;font-family:"Geist Mono",monospace;font-size:14px;border:.8px solid var(--line);background:var(--raised);border-radius:12px;padding:8px 8px 8px 16px}
 .install span{color:var(--faint)}
-.copy{border:.8px solid var(--line);background:var(--surface);color:var(--muted);border-radius:8px;padding:4px 8px;font:inherit;font-size:12px;cursor:pointer}
-.copy:hover{color:var(--text)}
+.copy{border:.8px solid var(--line);background:var(--surface);color:var(--muted);border-radius:8px;padding:4px 9px;font:inherit;font-size:12px;cursor:pointer;min-width:58px}
+.copy:hover{color:var(--text);border-color:var(--faint)}
 
-/* demo */
-.demo{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;padding:40px 32px}
+.evidence-wrap{padding:44px 32px 52px;border-top:.8px solid var(--line-soft);position:relative}
+.evidence{display:grid;grid-template-columns:1fr 1fr;border:.8px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface);
+  box-shadow:0 1px 0 var(--raised) inset,0 24px 48px -28px rgba(15,23,42,.28)}
+.evidence>*{min-width:0}
+.ev-head{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:.8px solid var(--line);font-size:13px;color:var(--muted);background:var(--surface)}
+.ev-head .file{display:flex;align-items:center;gap:8px;font-family:"Geist Mono",monospace;font-size:12.5px}
+.ev-head .file svg{width:15px;height:15px;color:var(--faint)}
+.replay{display:inline-flex;align-items:center;gap:6px;background:transparent;border:.8px solid var(--line);border-radius:9999px;padding:4px 11px;font:inherit;font-size:12px;color:var(--muted);cursor:pointer}
+.replay:hover{color:var(--text);border-color:var(--faint)}
+.replay svg{width:13px;height:13px}
+
+.doc{background:var(--paper);border-right:.8px solid var(--line);padding:26px 28px 30px;position:relative;font-family:"Geist Mono",monospace;font-size:12.5px;line-height:1.95;color:var(--muted);text-align:left;min-height:100%}
+.doc .co{font-family:"Geist",sans-serif;font-weight:600;font-size:15px;color:var(--ink);letter-spacing:-.2px;line-height:1.3}
+.doc .sub{font-size:11px;color:var(--faint);letter-spacing:.04em;text-transform:uppercase;margin-bottom:14px}
+.doc .ln{display:flex;justify-content:space-between;gap:12px;padding:2px 0;border-bottom:.8px dashed var(--line-soft)}
+.doc .ln span:first-child{color:var(--faint)}
+.doc .gap{height:12px}
+.doc .pageno{position:absolute;right:16px;bottom:10px;font-size:10.5px;color:var(--faint)}
+.doc .tear{margin:10px -28px 8px;border-top:.8px dashed var(--line);position:relative;text-align:center;font-size:10.5px;color:var(--faint)}
+.doc .tear span{position:relative;top:-10px;background:var(--paper);padding:0 8px}
+mark{background:transparent;color:inherit;border-radius:4px;padding:1px 3px;margin:0 -3px;transition:background .5s var(--ease),box-shadow .5s var(--ease),color .5s}
+mark.lit{background:var(--accent-mark);box-shadow:0 0 0 1px var(--accent-line);color:var(--text)}
+mark.hot{background:var(--accent);color:var(--on-accent);box-shadow:0 0 0 3px var(--accent-mark)}
+
+.fields{display:flex;flex-direction:column;text-align:left;background:var(--raised)}
+.f{display:grid;grid-template-columns:84px 1fr auto;gap:4px 12px;align-items:baseline;padding:13px 18px;border-bottom:.8px solid var(--line-soft);cursor:default;transition:background .25s}
+.f:hover,.f.focus{background:var(--accent-soft)}
+.f .k{font-family:"Geist Mono",monospace;font-size:11.5px;color:var(--faint)}
+.f .v{font-family:"Geist Mono",monospace;font-size:13.5px;color:var(--text);min-height:1.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.f .v s{color:var(--faint);text-decoration-color:var(--bad);text-decoration-thickness:1.5px;margin-right:8px}
+.f .sc{font-family:"Geist Mono",monospace;font-size:12px;color:var(--muted);min-width:28px;text-align:right}
+.f .why{grid-column:2/4;font-size:12px;color:var(--faint);line-height:1.4}
+.f .why b{font-weight:500;color:var(--accent-ink)}
+.f[data-state="wait"] .v,.f[data-state="wait"] .why,.f[data-state="wait"] .sc{opacity:0}
+.f[data-state="said"] .why,.f[data-state="said"] .sc{opacity:0}
+.f .v,.f .why,.f .sc{transition:opacity .35s var(--ease)}
+.verdict{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-top:.8px solid var(--line);background:var(--surface)}
+.verdict .lbl{font-size:12px;color:var(--faint)}
+.verdict .meter{flex:1;height:4px;border-radius:4px;background:var(--line);overflow:hidden;max-width:180px}
+.verdict .meter i{display:block;height:100%;width:0;background:var(--accent);border-radius:4px;transition:width 1.1s var(--ease)}
+.stamp{display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:13px;padding:4px 12px;border-radius:9999px;color:var(--faint);background:var(--line-soft);transition:color .4s,background .4s,transform .5s var(--ease)}
+.stamp::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.stamp.on{color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent);transform:scale(1.06)}
+.caption{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:16px;font-size:13px;color:var(--faint)}
+.caption i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--accent-mark);box-shadow:0 0 0 1px var(--accent-line)}
+.caption i.x{background:transparent;box-shadow:none;border-top:1.5px solid var(--bad);width:12px;height:0;vertical-align:3px;border-radius:0}
+
+.head{text-align:center;padding:64px 24px 6px}
+h2{font-size:clamp(30px,4.4vw,44px);line-height:1.08;letter-spacing:-.035em;font-weight:500;color:var(--ink);text-wrap:balance;max-width:20ch;margin:0 auto}
+.head p{color:var(--muted);max-width:58ch;margin:14px auto 0;line-height:28px;text-wrap:pretty}
+
+.code{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;padding:36px 32px 56px}
 .card{background:var(--surface);border:.8px solid var(--line);border-radius:16px;overflow:hidden;position:relative}
-.card.raised{background:var(--raised)}
 .tabs{display:flex;gap:2px;padding:8px;border-bottom:.8px solid var(--line);background:var(--surface)}
 .tab{font:inherit;font-size:13px;color:var(--muted);background:transparent;border:0;padding:6px 12px;border-radius:8px;cursor:pointer}
+.tab:hover{color:var(--text)}
 .tab[aria-selected="true"]{background:var(--raised);color:var(--text);box-shadow:0 0 0 .8px var(--line)}
-.dots{display:flex;gap:6px;align-items:center;margin-right:8px;padding-left:6px}
-.dots i{width:9px;height:9px;border-radius:50%;background:var(--line);display:block}
-pre{font-size:13px;line-height:1.7;padding:20px;overflow:auto;background:var(--code-bg);margin:0;min-height:360px;tab-size:4}
+pre{font-size:13px;line-height:1.75;padding:20px 22px;overflow:auto;background:var(--code-bg);margin:0;min-height:372px;tab-size:4}
 .panel[hidden]{display:none}
-.k{color:var(--k)}.s{color:var(--s)}.c{color:var(--c);font-style:italic}.f{color:var(--f)}.n{color:var(--n)}
-.out{display:flex;flex-direction:column}
-.out-head{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:.8px solid var(--line);font-size:13px;color:var(--muted)}
-.decision{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:13px;color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent);border-radius:9999px;padding:3px 10px}
-.decision::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
-.fields{padding:8px 18px 16px;font-size:14px}
-.fields .row{display:grid;grid-template-columns:96px 1fr 44px;gap:10px;align-items:center;padding:9px 0;border-bottom:.8px dashed var(--line)}
-.fields .row:last-child{border-bottom:0}
-.fields .name{font-family:"Geist Mono",monospace;font-size:12px;color:var(--faint)}
-.fields .val{font-family:"Geist Mono",monospace;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.bar{height:4px;border-radius:4px;background:var(--line);position:relative;overflow:hidden}
-.bar i{position:absolute;inset:0 auto 0 0;background:var(--accent);border-radius:4px;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
-.score{font-family:"Geist Mono",monospace;font-size:12px;color:var(--muted);text-align:right}
-.src{font-size:11px;color:var(--faint);grid-column:2/4;margin-top:-6px}
+.t-k{color:var(--k)}.t-s{color:var(--s)}.t-c{color:var(--c);font-style:italic}.t-f{color:var(--f)}.t-n{color:var(--n)}
+.notes{display:flex;flex-direction:column;justify-content:center;padding:8px 4px}
+.note{padding:18px 4px 18px 0;border-bottom:.8px solid var(--line-soft);text-align:left}
+.note:last-child{border-bottom:0}
+.note h3{font-size:16px;font-weight:500;color:var(--ink);letter-spacing:-.2px}
+.note p{font-size:14.5px;color:var(--muted);line-height:24px;margin-top:4px}
+.note code{font-size:12.5px;color:var(--text);background:var(--raised);border:.8px solid var(--line);border-radius:5px;padding:0 5px}
 
-/* sections */
-.section-head{text-align:center;padding:56px 24px 8px}
-.eyebrow{display:inline-block;font-size:13px;font-weight:500;color:var(--accent);letter-spacing:.2px}
-h2{font-size:clamp(28px,4vw,36px);line-height:1.12;letter-spacing:-.9px;font-weight:500;color:var(--ink);margin-top:10px}
-.section-head p{color:var(--muted);max-width:58ch;margin:12px auto 0;line-height:28px}
-.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:32px 32px 0;border:.8px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
-.step{padding:22px;border-right:.8px solid var(--line);position:relative}
-.step:last-child{border-right:0}
-.step .num{font-family:"Geist Mono",monospace;font-size:12px;color:var(--faint)}
-.step h3{font-size:16px;font-weight:500;margin:8px 0 6px;color:var(--ink)}
-.step p{font-size:14px;color:var(--muted);line-height:22px}
-.step .chip{display:inline-block;margin-top:12px;font-family:"Geist Mono",monospace;font-size:11.5px;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:2px 7px}
+.ledger{margin:36px 32px 56px;border:.8px solid var(--line);border-radius:16px;overflow:hidden;background:var(--raised)}
+.lrow{display:grid;grid-template-columns:1fr 28px 1.25fr;align-items:center;gap:0 18px;padding:18px 24px;border-bottom:.8px solid var(--line-soft);transition:background .25s}
+.lrow:last-child{border-bottom:0}
+.lrow:hover{background:var(--accent-soft)}
+.lrow.top{background:var(--surface);padding:11px 24px;font-size:12px;color:var(--faint)}
+.lrow.top:hover{background:var(--surface)}
+.broke{font-size:15.5px;color:var(--ink);font-weight:500;letter-spacing:-.15px}
+.broke small{display:block;font-weight:400;font-size:13px;color:var(--faint);letter-spacing:0;margin-top:2px}
+.arrow{color:var(--faint);width:20px;height:20px}
+.fix{font-size:14.5px;color:var(--muted);line-height:23px}
+.fix code{font-size:12.5px;color:var(--accent-ink);background:var(--accent-soft);border-radius:5px;padding:1px 6px;white-space:nowrap}
 
-.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;padding:32px}
-.bento .card{padding:24px}
-.bento h3{font-size:17px;font-weight:500;color:var(--ink);letter-spacing:-.2px}
-.bento p{color:var(--muted);font-size:14.5px;line-height:24px;margin-top:6px}
-.span-3{grid-column:span 3}.span-2{grid-column:span 2}.span-4{grid-column:span 4}
-.ico{width:36px;height:36px;border-radius:10px;border:.8px solid var(--line);display:grid;place-items:center;background:var(--raised);margin-bottom:16px;color:var(--accent)}
-.ico svg{width:18px;height:18px}
-.snip{margin-top:16px;font-family:"Geist Mono",monospace;font-size:12.5px;line-height:1.7;background:var(--code-bg);border:.8px solid var(--line);border-radius:10px;padding:12px 14px;overflow:auto;white-space:pre}
-.strike{color:var(--faint);text-decoration:line-through}
-.dotgrid{position:absolute;inset:0;background-image:radial-gradient(var(--line) 1px,transparent 1.5px);background-size:14px 14px;opacity:.6;pointer-events:none;mask-image:linear-gradient(to left top,#000,transparent 70%)}
+.outcomes{display:grid;grid-template-columns:repeat(3,1fr);margin:36px 32px 0;border:.8px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
+.oc{padding:24px;border-right:.8px solid var(--line);text-align:left}
+.oc:last-child{border-right:0}
+.oc .stamp{margin-bottom:12px}
+.oc.approve .stamp{color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.oc.review .stamp{color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,transparent)}
+.oc.reject .stamp{color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.oc p{color:var(--muted);font-size:14.5px;line-height:24px}
+.oc code{font-size:12.5px}
+.origin{max-width:64ch;margin:0 auto;padding:40px 24px 8px;text-align:center;color:var(--muted);font-size:15.5px;line-height:27px;text-wrap:pretty}
+.origin b{color:var(--text);font-weight:500}
 
-.verdicts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:8px 32px 32px}
-.v{padding:22px}
-.v .decision{margin-bottom:12px}
-.v.review .decision{color:var(--warn);background:color-mix(in srgb,var(--warn) 10%,transparent)}
-.v.reject .decision{color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent)}
-.v p{color:var(--muted);font-size:14.5px;line-height:24px}
-
-.story{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:0 32px 32px}
-.story .card{padding:28px}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}
-.stat{border:.8px solid var(--line);border-radius:12px;padding:14px;background:var(--raised)}
-.stat b{display:block;font-size:26px;font-weight:500;letter-spacing:-1px;color:var(--ink)}
-.stat span{font-size:13px;color:var(--muted)}
-blockquote{font-size:20px;line-height:1.45;letter-spacing:-.4px;color:var(--ink);font-weight:400}
-blockquote + p{color:var(--muted);margin-top:14px;font-size:14.5px;line-height:24px}
-
-/* dark CTA panel with crosshairs */
-.cta-wrap{padding:24px 32px 40px}
-.cta{position:relative;background:var(--panel);color:var(--panel-ink);border-radius:16px;padding:56px 48px;overflow:hidden;
-  box-shadow:0 0 0 1px var(--accent-line),0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1)}
+.cta-wrap{padding:40px 32px 44px}
+.cta{position:relative;background:var(--panel);color:var(--panel-ink);border-radius:16px;padding:60px 52px;overflow:hidden;
+  box-shadow:0 0 0 1px var(--accent-line),0 18px 40px -20px rgba(0,0,0,.45)}
 .cta::before{content:"";position:absolute;inset:24px;border:.8px solid var(--panel-line);pointer-events:none}
 .plus{position:absolute;width:13px;height:13px;color:rgba(255,255,255,.5)}
 .plus::before,.plus::after{content:"";position:absolute;background:currentColor}
 .plus::before{left:6px;top:0;width:1px;height:13px}.plus::after{top:6px;left:0;height:1px;width:13px}
-.cta h2{color:#fff;max-width:18ch}
-.cta p{color:rgba(255,255,255,.82);margin-top:12px;max-width:52ch;line-height:28px}
-.cta .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px;align-items:center}
+.cta h2{color:#fff;margin:0;text-align:left;max-width:16ch}
+.cta p{color:rgba(255,255,255,.82);margin-top:14px;max-width:50ch;line-height:28px}
+.cta .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px;align-items:center;position:relative}
 .cta .btn{background:#fff;color:#0a0a0a}
-.cta .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.25)}
-.cta .install{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);color:#fff}
+.cta .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
+.cta .install{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.2);color:#fff}
 .cta .install span{color:rgba(255,255,255,.7)}
-.cta .copy{background:transparent;border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.75)}
-.mark{position:absolute;right:-30px;bottom:-40px;width:300px;height:300px;opacity:.16}
+.cta .copy{background:transparent;border-color:rgba(255,255,255,.25);color:rgba(255,255,255,.85)}
+.mark{position:absolute;right:-24px;bottom:-56px;width:320px;height:320px;opacity:.14}
 
 footer{border-top:.8px solid var(--line-soft)}
 .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:24px;padding:40px 32px}
 .foot p{color:var(--muted);font-size:14px;line-height:22px;max-width:34ch;margin-top:12px}
-.foot h4{font-size:14px;font-weight:500;color:var(--ink);margin-bottom:10px}
+.foot p a{color:var(--text);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
+.foot h3{font-size:14px;font-weight:500;color:var(--ink);margin-bottom:10px}
 .foot ul{list-style:none}
 .foot li a{font-size:14px;color:var(--muted);line-height:28px}
 .foot li a:hover{color:var(--text)}
 .copyright{display:flex;justify-content:space-between;align-items:center;padding:16px 32px;border-top:.8px solid var(--line-soft);font-size:13px;color:var(--faint)}
 .theme{background:transparent;border:.8px solid var(--line);border-radius:9999px;color:var(--muted);padding:4px 10px;font:inherit;font-size:12px;cursor:pointer}
+.theme:hover{color:var(--text)}
 
-.reveal{opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .6s ease}
-.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.bar i{transition:none}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 
 @media (max-width:900px){
   :root{--rail:16px}
   .pill{display:none}
-  .demo{grid-template-columns:1fr;padding:28px 16px}
-  .flow{grid-template-columns:1fr 1fr;margin:24px 16px 0}
-  .step:nth-child(2){border-right:0}
-  .step:nth-child(-n+2){border-bottom:.8px solid var(--line)}
-  .bento{grid-template-columns:1fr;padding:24px 16px}
-  .span-2,.span-3,.span-4{grid-column:auto}
-  .verdicts,.story{grid-template-columns:1fr;padding-left:16px;padding-right:16px}
-  .cta-wrap{padding:16px}
-  .cta{padding:44px 28px}
+  .evidence-wrap{padding:28px 16px 36px}
+  .evidence{grid-template-columns:1fr}
+  .doc{border-right:0;border-bottom:.8px solid var(--line)}
+  .code{grid-template-columns:1fr;padding:28px 16px 40px}
+  .ledger,.outcomes{margin-left:16px;margin-right:16px}
+  .outcomes{grid-template-columns:1fr}
+  .oc{border-right:0;border-bottom:.8px solid var(--line)}
+  .oc:last-child{border-bottom:0}
+  .lrow{grid-template-columns:1fr;gap:6px;padding:16px 18px}
+  .lrow.top{display:none}
+  .arrow{transform:rotate(90deg);width:16px;height:16px}
+  .cta-wrap{padding:28px 16px}
+  .cta{padding:48px 30px}
   .foot{grid-template-columns:1fr 1fr;padding:32px 16px}
   .copyright{padding:16px}
-  .pad{padding:0 16px}
 }
 @media (max-width:520px){
   .frame::before,.frame::after{display:none}
   .frame{padding:0}
-  .flow{grid-template-columns:1fr}
-  .step{border-right:0;border-bottom:.8px solid var(--line)}
-  .step:last-child{border-bottom:0}
-  .install{font-size:12.5px}
   .icons{display:none}
-  .fields .row{grid-template-columns:80px 1fr 40px}
+  .install{font-size:12.5px}
+  .doc{padding:20px 18px 26px;font-size:11.5px}
+  .doc .ln{flex-wrap:wrap;column-gap:8px}
+  .doc .ln>:last-child{margin-left:auto}
+  .ev-head .file>span{display:none}
+  .doc .tear{margin-left:-18px;margin-right:-18px}
+  .f{grid-template-columns:70px 1fr auto;padding:12px 14px}
+  .verdict .meter{display:none}
 }
 </style>
 </head>
@@ -221,9 +257,9 @@ footer{border-top:.8px solid var(--line-soft)}
       nirmala
     </a>
     <div class="pill">
-      <a href="#how">How it works</a>
-      <a href="#features">Features</a>
-      <a href="#rules">Rules</a>
+      <a href="#evidence">How it works</a>
+      <a href="#code">Code</a>
+      <a href="#hard-parts">Hard parts</a>
       <a href="docs/">Docs</a>
       <a class="btn" href="docs/getting-started/">Get started</a>
     </div>
@@ -239,199 +275,162 @@ footer{border-top:.8px solid var(--line-soft)}
 <main class="col">
 
   <section class="hero">
-    <a class="badge" href="https://github.com/parthkhxndelwal/nirmala/releases"><b>v0.1.0</b> Open source · Apache-2.0 · Python 3.10+</a>
+    <a class="badge" href="https://github.com/parthkhxndelwal/nirmala"><b>v0.1.0</b> Open source · Apache-2.0 · Python 3.10+</a>
     <h1>PDFs in. Typed data <em>and a verdict</em> out.</h1>
     <div class="hero-band">
-      <p class="lede">nirmala extracts Pydantic models from real-world documents, snaps every value back to what the page actually prints, and checks it against your own rules, so you know whether to <b>approve</b>, <b>review</b> or <b>reject</b> before anything reaches your database.</p>
+      <p class="lede">nirmala pulls Pydantic models out of messy real-world PDFs, then <b>proves every value against the page</b> and your own rules, so each record arrives marked <b>approve</b>, <b>review</b> or <b>reject</b>, with the reasons attached.</p>
     </div>
     <div class="ctas">
-      <span class="install"><span>$</span> pip install nirmala <button class="copy" data-copy="pip install nirmala">Copy</button></span>
+      <span class="install"><span>$</span> pip install nirmala <button class="copy" type="button" data-copy="pip install nirmala">Copy</button></span>
       <a class="btn" href="docs/getting-started/">Read the docs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
       <a class="btn ghost" href="https://github.com/parthkhxndelwal/nirmala">Star on GitHub</a>
     </div>
+
+    <div class="evidence-wrap" id="evidence">
+      <div class="evidence" aria-label="Example: a policy document beside the values nirmala extracted from it">
+        <div class="ev-head">
+          <span class="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5"/></svg>motor_policy_schedule.pdf <span style="color:var(--faint)">· synthetic sample</span></span>
+          <button class="replay" type="button" id="replay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Replay</button>
+        </div>
+        <div class="doc" aria-hidden="true">
+          <div class="co">Sunrise General Insurance Co. Ltd.</div>
+          <div class="sub">Private car package policy · schedule</div>
+          <div class="ln"><span>Policy No.</span><mark data-for="number">SGI/MT/26/0041977</mark></div>
+          <div class="ln"><span>Insured</span><mark data-for="insured">MR. KAPIL MITTAL</mark></div>
+          <div class="ln"><span>Period</span><span><mark data-for="start">14-Mar-2026</mark> to 13-Mar-2027</span></div>
+          <div class="ln"><span>Vehicle</span><span>MH 12 AB 4471 · Petrol</span></div>
+          <div class="ln"><span>Cover</span><mark data-for="kind">Private Car Package</mark></div>
+          <div class="gap"></div>
+          <div class="tear"><span>pages 2 to 8: terms &amp; conditions</span></div>
+          <div class="ln"><span>Net premium</span><span>4,272.03</span></div>
+          <div class="ln"><span>GST @ 18%</span><span>768.97</span></div>
+          <div class="ln"><span>Total premium</span><mark data-for="premium">₹ 5,041.00</mark></div>
+          <span class="pageno">p. 1 · p. 9</span>
+        </div>
+        <div class="fields" role="list">
+          <div class="f" role="listitem" data-field="number" data-state="wait"><span class="k">number</span><span class="v">SGI/MT/26/0041977</span><span class="sc">100</span><span class="why"><b>verbatim</b> · printed on p. 1</span></div>
+          <div class="f" role="listitem" data-field="insured" data-state="wait"><span class="k">insured</span><span class="v"><s>Kapil Mittal</s>MR. KAPIL MITTAL</span><span class="sc">100</span><span class="why"><b>snapped</b> to the printed text, honorific kept</span></div>
+          <div class="f" role="listitem" data-field="start" data-state="wait"><span class="k">start</span><span class="v">2026-03-14</span><span class="sc">100</span><span class="why"><b>date</b> · printed as 14-Mar-2026</span></div>
+          <div class="f" role="listitem" data-field="premium" data-state="wait"><span class="k">premium</span><span class="v">5041.00</span><span class="sc">100</span><span class="why"><b>hint</b> pulled in p. 9 · net + GST = total ✓</span></div>
+          <div class="f" role="listitem" data-field="kind" data-state="wait"><span class="k">kind</span><span class="v"><s>Car package</s>Motor</span><span class="sc">94</span><span class="why"><b>choice</b> snapped · judge confirms</span></div>
+          <div class="verdict"><span class="lbl">verdict</span><span class="meter"><i id="meter"></i></span><span class="mono" id="conf" style="font-size:12px;color:var(--muted)">–</span><span class="stamp" id="stamp">pending</span></div>
+        </div>
+      </div>
+      <div class="caption"><span><i></i>value found on the page</span><span><i class="x"></i>what the model said, corrected</span></div>
+    </div>
   </section>
 
-  <section class="demo rule reveal" aria-label="Example">
-    <div class="card raised">
-      <div class="tabs" role="tablist">
-        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-        <button class="tab" role="tab" aria-selected="true" data-tab="py">extract.py</button>
-        <button class="tab" role="tab" aria-selected="false" data-tab="rules">rules.py</button>
-        <button class="tab" role="tab" aria-selected="false" data-tab="yaml">rules.yaml</button>
-      </div>
-<pre class="panel" data-panel="py"><code><span class="k">from</span> pydantic <span class="k">import</span> BaseModel
-<span class="k">import</span> nirmala
-<span class="k">from</span> nirmala <span class="k">import</span> field
+  <section id="code" class="rule">
+    <div class="head">
+      <h2>Your schema is the prompt. Your rules are the gate.</h2>
+      <p>Describe the fields once in Pydantic. Write the checks your business already runs, in whichever form suits whoever owns them.</p>
+    </div>
+    <div class="code">
+      <div class="card">
+        <div class="tabs" role="tablist" aria-label="Example code">
+          <button class="tab" type="button" role="tab" aria-selected="true" data-tab="py">extract.py</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="rules">rules.py</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="yaml">rules.yaml</button>
+        </div>
+<pre class="panel" data-panel="py"><code><span class="t-k">from</span> pydantic <span class="t-k">import</span> BaseModel
+<span class="t-k">import</span> nirmala
+<span class="t-k">from</span> nirmala <span class="t-k">import</span> field
 
-<span class="k">class</span> <span class="f">Policy</span>(BaseModel):
-    <span class="s">"""the insurance policy schedule"""</span>
-    number: str = field(<span class="s">"Policy number"</span>, verbatim=<span class="n">True</span>, critical=<span class="n">True</span>)
-    insured: str = field(<span class="s">"Insured name"</span>, verbatim=<span class="n">True</span>, prefixes=[<span class="s">"MR."</span>])
-    start: date = field(<span class="s">"Policy start date"</span>, critical=<span class="n">True</span>)
-    premium: Decimal = field(<span class="s">"Total premium"</span>, hint=<span class="s">r"total premium"</span>)
-    kind: str = field(<span class="s">"Line of business"</span>, choices=[<span class="s">"Motor"</span>, <span class="s">"Health"</span>])
+<span class="t-k">class</span> <span class="t-f">Policy</span>(BaseModel):
+    <span class="t-s">"""the insurance policy schedule"""</span>
+    number: str = field(<span class="t-s">"Policy number"</span>, verbatim=<span class="t-n">True</span>, critical=<span class="t-n">True</span>)
+    insured: str = field(<span class="t-s">"Insured"</span>, verbatim=<span class="t-n">True</span>, prefixes=[<span class="t-s">"MR."</span>])
+    start: date = field(<span class="t-s">"Policy start date"</span>, critical=<span class="t-n">True</span>)
+    premium: Decimal = field(<span class="t-s">"Total premium"</span>, hint=<span class="t-s">r"total premium"</span>)
+    kind: str = field(<span class="t-s">"Line of business"</span>, choices=[<span class="t-s">"Motor"</span>, <span class="t-s">"Health"</span>])
 
-result = nirmala.<span class="f">extract</span>(
-    <span class="s">"policy.pdf"</span>, Policy,
-    rules=nirmala.<span class="f">load_rules</span>(<span class="s">"rules.yaml"</span>),
-    gate=nirmala.<span class="f">Gate</span>(field=<span class="n">80</span>, average=<span class="n">90</span>),
+result = nirmala.<span class="t-f">extract</span>(
+    <span class="t-s">"policy.pdf"</span>, Policy,
+    rules=nirmala.<span class="t-f">load_rules</span>(<span class="t-s">"rules.yaml"</span>),
+    gate=nirmala.<span class="t-f">Gate</span>(field=<span class="t-n">80</span>, average=<span class="t-n">90</span>),
 )
-result.verdict.decision   <span class="c"># 'approve'</span></code></pre>
-<pre class="panel" data-panel="rules" hidden><code><span class="k">from</span> nirmala <span class="k">import</span> rule, NLRule
+result.verdict.decision   <span class="t-c"># 'approve'</span></code></pre>
+<pre class="panel" data-panel="rules" hidden><code><span class="t-k">from</span> nirmala <span class="t-k">import</span> rule, NLRule
 
-<span class="c"># exact business logic, in Python</span>
-<span class="f">@rule</span>(field=<span class="s">"premium"</span>, when=<span class="s">"kind == 'Motor'"</span>)
-<span class="k">def</span> <span class="f">premium_adds_up</span>(ctx):
-    <span class="s">"Premium must equal net + GST"</span>
-    <span class="k">return</span> abs(ctx[<span class="s">"net"</span>] + ctx[<span class="s">"gst"</span>] - ctx[<span class="s">"premium"</span>]) &lt; <span class="n">1</span>
+<span class="t-c"># exact business logic, in Python</span>
+<span class="t-f">@rule</span>(field=<span class="t-s">"premium"</span>, when=<span class="t-s">"kind == 'Motor'"</span>)
+<span class="t-k">def</span> <span class="t-f">premium_adds_up</span>(ctx):
+    <span class="t-s">"Premium must equal net + GST"</span>
+    <span class="t-k">return</span> abs(ctx[<span class="t-s">"net"</span>] + ctx[<span class="t-s">"gst"</span>] - ctx[<span class="t-s">"premium"</span>]) &lt; <span class="t-n">1</span>
 
-<span class="c"># or in plain English, checked by a judge model</span>
-one_year = <span class="f">NLRule</span>(
-    <span class="s">"The policy period is exactly one year"</span>,
-    field=<span class="s">"end"</span>, severity=<span class="s">"warn"</span>,
+<span class="t-c"># a judgment call, checked by a judge model</span>
+one_year = <span class="t-f">NLRule</span>(
+    <span class="t-s">"The policy period is exactly one year"</span>,
+    field=<span class="t-s">"end"</span>, severity=<span class="t-s">"warn"</span>,
 )
 
-pipe = nirmala.<span class="f">Pipeline</span>(
+pipe = nirmala.<span class="t-f">Pipeline</span>(
     rules=[premium_adds_up, one_year],
-    gate=nirmala.<span class="f">Gate</span>(),
-    judge=nirmala.<span class="f">Judge</span>(model=<span class="s">"opencode-go/qwen4-max"</span>),
+    gate=nirmala.<span class="t-f">Gate</span>(),
+    judge=nirmala.<span class="t-f">Judge</span>(model=<span class="t-s">"opencode-go/kimi-k3.1-pro"</span>),
 )</code></pre>
-<pre class="panel" data-panel="yaml" hidden><code><span class="c"># maintained by ops, not engineers</span>
-<span class="f">rules</span>:
-  - <span class="f">name</span>: idv_for_motor
-    <span class="f">when</span>: <span class="s">insurance_type == 'Motor'</span>
-    <span class="f">require</span>: <span class="s">present(idv) and idv &gt; 0</span>
-    <span class="f">message</span>: Motor policies must print an IDV
+<pre class="panel" data-panel="yaml" hidden><code><span class="t-c"># owned by the ops team, reviewed like code</span>
+<span class="t-f">rules</span>:
+  - <span class="t-f">name</span>: idv_for_motor
+    <span class="t-f">when</span>: <span class="t-s">insurance_type == 'Motor'</span>
+    <span class="t-f">require</span>: <span class="t-s">present(idv) and idv &gt; 0</span>
+    <span class="t-f">message</span>: Motor policies must print an IDV
 
-  - <span class="f">name</span>: period_order
-    <span class="f">require</span>: <span class="s">end_date &gt; start_date</span>
-    <span class="f">severity</span>: <span class="n">reject</span>
+  - <span class="t-f">name</span>: period_order
+    <span class="t-f">require</span>: <span class="t-s">end_date &gt; start_date</span>
+    <span class="t-f">severity</span>: <span class="t-n">reject</span>
 
-  - <span class="f">name</span>: premium_math
-    <span class="f">judge</span>: <span class="s">The total premium equals the base premium plus GST.</span>
-    <span class="f">field</span>: total_premium</code></pre>
-    </div>
-
-    <div class="card raised out" aria-label="Example result">
-      <div class="out-head"><span class="mono">result.verdict</span><span class="decision">approve</span></div>
-      <div class="fields">
-        <div class="row"><span class="name">number</span><span class="val">OG-26-1901-1801-00041</span><span class="score">100</span><span class="src">printed verbatim</span></div>
-        <div class="row"><span class="name">insured</span><span class="val">MR. KAPIL MITTAL</span><span class="score">100</span><span class="src"><span class="strike">Kapil Mittal</span> → snapped to printed text</span></div>
-        <div class="row"><span class="name">start</span><span class="val">2026-03-14</span><span class="score">100</span><span class="src">printed as 14-Mar-2026</span></div>
-        <div class="row"><span class="name">premium</span><span class="val">5041.00</span><span class="score">100</span><span class="src">found on page 9 via hint</span></div>
-        <div class="row"><span class="name">kind</span><span class="val">Motor</span><span class="score">94</span><span class="src">"PRIVATE CAR PACKAGE" → judge</span></div>
+  - <span class="t-f">name</span>: premium_math
+    <span class="t-f">judge</span>: <span class="t-s">The total premium equals the base premium plus GST.</span></code></pre>
       </div>
-      <div class="out-head" style="border-top:.8px solid var(--line);border-bottom:0"><span>confidence</span><div class="bar" style="width:55%"><i data-w="98"></i></div><span class="mono">98</span></div>
+      <div class="notes">
+        <div class="note"><h3>Fields describe themselves</h3><p><code>verbatim</code>, <code>choices</code>, <code>hint</code> and <code>critical</code> sit on the field, next to its type. The prompt is built from them.</p></div>
+        <div class="note"><h3>Rules in three registers</h3><p>Python for exact logic, plain English for judgment, YAML for the people who own the policy. A strict allow-list parses every expression.</p></div>
+        <div class="note"><h3>Any model, no keys in code</h3><p>A private <code>opencode serve</code> starts on demand and reaches every provider you've signed in to. Or point it at any OpenAI-compatible URL.</p></div>
+      </div>
     </div>
   </section>
 
-  <section id="how" class="rule">
-    <div class="section-head reveal">
-      <span class="eyebrow">How it works</span>
-      <h2>An answer is a claim, not a fact</h2>
-      <p>Every value the model returns goes through four steps before it reaches you. If any of them can't confirm it, the record goes to review.</p>
-    </div>
-    <div class="flow reveal">
-      <div class="step"><span class="num">01</span><h3>Read</h3><p>Dedupe, unlock, pick the right file, budget the pages. Scans become images.</p><span class="chip">Document</span></div>
-      <div class="step"><span class="num">02</span><h3>Extract</h3><p>Your Pydantic schema becomes the prompt. One call, typed JSON back.</p><span class="chip">LLMClient</span></div>
-      <div class="step"><span class="num">03</span><h3>Ground</h3><p>Snap to printed text, snap to allowed choices, normalize numbers and dates.</p><span class="chip">Normalizers</span></div>
-      <div class="step"><span class="num">04</span><h3>Decide</h3><p>Your rules, a fail-closed judge and confidence gates produce one verdict.</p><span class="chip">DecisionEngine</span></div>
-    </div>
-  </section>
-
-  <section id="features">
-    <div class="section-head reveal">
-      <span class="eyebrow">Features</span>
+  <section id="hard-parts" class="rule">
+    <div class="head">
       <h2>Built for documents that fight back</h2>
-      <p>Extracted from a pipeline that writes thousands of insurance policies into a CRM with no human in the loop.</p>
+      <p>Every row here is a failure mode the original production pipeline had to handle.</p>
     </div>
-    <div class="bento">
-      <div class="card span-4 reveal"><span class="dotgrid"></span>
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m15 16 2 2 4-4"/></svg></div>
-        <h3>Verbatim grounding</h3>
-        <p>Names, IDs and numbers are matched back to the exact printed span, ignoring case, spacing and punctuation but respecting word boundaries. Anything the page doesn't print is flagged, never trusted.</p>
-        <div class="snip"><span class="c"># model said</span>  "Kapil Mittal"
-<span class="c"># page prints</span>  "MR. KAPIL MITTAL"   <span class="k">←</span> what you get</div>
-      </div>
-      <div class="card span-2 reveal">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
-        <h3>Fails closed</h3>
-        <p>Model down, reply unparseable, answer the wrong type: the field scores 0 and the record goes to review. No error path approves.</p>
-      </div>
-      <div class="card span-2 reveal">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h10l6 6v10H4z"/><path d="M14 4v6h6"/><circle cx="10" cy="15" r="2"/></svg></div>
-        <h3>Scans &amp; passwords</h3>
-        <p>No text layer? Pages go to a vision model. Encrypted? Passwords come from your list, function or vault.</p>
-      </div>
-      <div class="card span-2 reveal">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="m14 17.5 2 2 4-4"/></svg></div>
-        <h3>Picks the right file</h3>
-        <p>Five attachments, one policy. Duplicates are dropped and the model chooses, or says it's unsure.</p>
-      </div>
-      <div class="card span-2 reveal">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg></div>
-        <h3>OpenCode-native</h3>
-        <p>Uses every provider you've signed in to through a private, auto-started OpenCode server. Or any OpenAI-compatible URL.</p>
-      </div>
-      <div class="card span-3 reveal" id="rules">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg></div>
-        <h3>Rules, three ways</h3>
-        <p>Python decorators for exact logic, plain English for judgment calls, YAML for the team that owns the policy. One verdict.</p>
-        <div class="snip"><span class="f">@rule</span>(when=<span class="s">"kind == 'Motor'"</span>)
-<span class="f">NLRule</span>(<span class="s">"Period is one year"</span>)
-<span class="f">require</span>: <span class="s">idv &gt; 0 and printed(idv)</span></div>
-      </div>
-      <div class="card span-3 reveal">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></div>
-        <h3>Your logic, our engine</h3>
-        <p>Passwords, normalizers, post-processors, events and model backends are hooks. Your app keeps its domain; nirmala keeps the plumbing.</p>
-        <div class="snip">Extractor(passwords=vault, normalizers=mine,
-          postprocessors=[derive], events=log)</div>
-      </div>
+    <div class="ledger" role="table" aria-label="Failure modes and how nirmala handles them">
+      <div class="lrow top" role="row"><span role="columnheader">When this happens</span><span></span><span role="columnheader">nirmala does this</span></div>
+      <div class="lrow" role="row"><span class="broke" role="cell">The model normalizes a name<small>"Kapil Mittal" for MR. KAPIL MITTAL</small></span><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg><span class="fix" role="cell">Snaps it to the exact printed span with <code>verbatim=True</code>; unmatched values are flagged in <code>notes</code>, never trusted.</span></div>
+      <div class="lrow" role="row"><span class="broke" role="cell">The PDF is a scan<small>no text layer at all</small></span><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg><span class="fix" role="cell">Renders the first pages to images and reads them with a vision model, through the same schema.</span></div>
+      <div class="lrow" role="row"><span class="broke" role="cell">It's password-protected<small>the customer's date of birth, usually</small></span><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg><span class="fix" role="cell">Tries candidates from your list, function or vault via <code>passwords=</code>; raises <code>PasswordRequired</code> when none fit.</span></div>
+      <div class="lrow" role="row"><span class="broke" role="cell">Five attachments, one is the policy<small>plus two byte-identical copies</small></span><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg><span class="fix" role="cell">Drops duplicates, asks the model which file is the target, and stops at <code>UNCERTAIN</code> instead of guessing.</span></div>
+      <div class="lrow" role="row"><span class="broke" role="cell">The total is on page 9<small>after eight pages of terms</small></span><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg><span class="fix" role="cell">A field <code>hint</code> regex pulls that page into the prompt; everything else stays within the page budget.</span></div>
+      <div class="lrow" role="row"><span class="broke" role="cell">The judge times out<small>or answers in the wrong type</small></span><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg><span class="fix" role="cell">Fails closed: unscored fields count as 0 and the record goes to <code>review</code>. No error path can approve.</span></div>
     </div>
   </section>
 
   <section class="rule">
-    <div class="section-head reveal">
-      <span class="eyebrow">The verdict</span>
-      <h2>Three outcomes, always explained</h2>
-      <p>Values visibly printed on the page score 100 without a model call. Everything else is scored by the judge and held to your gate.</p>
+    <div class="head">
+      <h2>Three outcomes, each one explained</h2>
+      <p>Values printed on the page score 100 without a model call. Everything else is scored by the judge and held to your gate.</p>
     </div>
-    <div class="verdicts">
-      <div class="card v reveal"><span class="decision">approve</span><p>Every critical field clears the field threshold, the average clears the gate, and no blocking rule failed.</p></div>
-      <div class="card v review reveal"><span class="decision">review</span><p>A blocking rule failed, a critical field is missing or unsure, or the judge was unavailable. <code class="mono">verdict.blockers</code> says which.</p></div>
-      <div class="card v reject reveal"><span class="decision">reject</span><p>A rule you marked <code class="mono">severity="reject"</code> failed, such as an end date before the start date.</p></div>
+    <div class="outcomes">
+      <div class="oc approve"><span class="stamp">approve</span><p>Every critical field clears its threshold, the average clears the gate, and no blocking rule failed.</p></div>
+      <div class="oc review"><span class="stamp">review</span><p>A blocking rule failed, a critical field is missing or doubtful, or the judge was unreachable. <code class="mono">verdict.blockers</code> lists which.</p></div>
+      <div class="oc reject"><span class="stamp">reject</span><p>A rule you marked <code class="mono">severity="reject"</code> failed, such as an end date before the start date.</p></div>
     </div>
-  </section>
-
-  <section class="story">
-    <div class="card reveal">
-      <span class="eyebrow">Origin</span>
-      <blockquote style="margin-top:12px">"The model was right 97% of the time. The other 3% is why this library exists."</blockquote>
-      <p>nirmala began as the extraction engine behind an insurance operations pipeline: policy PDFs from dozens of insurers, in every layout, written straight into a CRM. Everything that kept bad data out of production is now open source.</p>
-    </div>
-    <div class="card reveal">
-      <span class="eyebrow">At a glance</span>
-      <div class="stats">
-        <div class="stat"><b>0</b><span>error paths that approve</span></div>
-        <div class="stat"><b>3</b><span>ways to write a rule</span></div>
-        <div class="stat"><b>4</b><span>core dependencies</span></div>
-        <div class="stat"><b>sync + async</b><span>Python 3.10 to 3.13</span></div>
-      </div>
-    </div>
+    <p class="origin">nirmala started as the extraction engine of an insurance operations pipeline that reads policy PDFs from many insurers and writes them into a CRM. <b>The parts that kept bad data out are what's open-sourced here.</b></p>
   </section>
 
   <section class="cta-wrap">
-    <div class="cta reveal">
+    <div class="cta">
       <span class="plus" style="left:18px;top:18px"></span><span class="plus" style="right:18px;top:18px"></span>
       <span class="plus" style="left:18px;bottom:18px"></span><span class="plus" style="right:18px;bottom:18px"></span>
       <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 23V9.5l7.2 9.2V9M18.5 15.5l2.3 2.3L25 12.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <h2>Ship extraction you can actually trust</h2>
-      <p>Install it, point it at a PDF, and get data plus the reasons to believe it. Apache-2.0, no telemetry, your model.</p>
+      <h2>Stop trusting extraction. Start checking it.</h2>
+      <p>Point it at a PDF and get data plus the reasons to believe it. Apache-2.0, no telemetry, your model.</p>
       <div class="row">
-        <span class="install"><span>$</span> pip install nirmala <button class="copy" data-copy="pip install nirmala">Copy</button></span>
+        <span class="install"><span>$</span> pip install nirmala <button class="copy" type="button" data-copy="pip install nirmala">Copy</button></span>
         <a class="btn" href="docs/getting-started/">Get started</a>
-        <a class="btn ghost" href="https://github.com/parthkhxndelwal/nirmala">GitHub</a>
+        <a class="btn ghost" href="https://github.com/parthkhxndelwal/nirmala">View on GitHub</a>
       </div>
     </div>
   </section>
@@ -444,38 +443,70 @@ pipe = nirmala.<span class="f">Pipeline</span>(
     <div class="foot">
       <div>
         <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="currentColor"/><path d="M9 23V9.5l7.2 9.2V9M18.5 15.5l2.3 2.3L25 12.5" fill="none" stroke="var(--bg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>nirmala</a>
-        <p>Grounded, verifiable document extraction. Built and maintained by <a href="https://www.parth.engineer" style="color:var(--text)">Parth Khandelwal</a>.</p>
+        <p>Grounded, verifiable document extraction. Built and maintained by <a href="https://www.parth.engineer">Parth Khandelwal</a>.</p>
       </div>
-      <div><h4>Docs</h4><ul><li><a href="docs/getting-started/">Getting started</a></li><li><a href="docs/guides/rules/">Rules &amp; decisions</a></li><li><a href="docs/guides/extending/">Extending</a></li><li><a href="docs/reference/">API reference</a></li></ul></div>
-      <div><h4>Project</h4><ul><li><a href="https://github.com/parthkhxndelwal/nirmala">GitHub</a></li><li><a href="https://pypi.org/project/nirmala/">PyPI</a></li><li><a href="https://github.com/parthkhxndelwal/nirmala/blob/main/CHANGELOG.md">Changelog</a></li><li><a href="https://github.com/parthkhxndelwal/nirmala/discussions">Discussions</a></li></ul></div>
-      <div><h4>More</h4><ul><li><a href="https://github.com/parthkhxndelwal/nirmala/tree/main/examples">Examples</a></li><li><a href="https://github.com/parthkhxndelwal/nirmala/blob/main/CONTRIBUTING.md">Contributing</a></li><li><a href="https://github.com/parthkhxndelwal/nirmala/blob/main/SECURITY.md">Security</a></li><li><a href="https://www.parth.engineer">parth.engineer</a></li></ul></div>
+      <div><h3>Docs</h3><ul><li><a href="docs/getting-started/">Getting started</a></li><li><a href="docs/guides/rules/">Rules &amp; decisions</a></li><li><a href="docs/guides/extending/">Extending</a></li><li><a href="docs/reference/">API reference</a></li></ul></div>
+      <div><h3>Project</h3><ul><li><a href="https://github.com/parthkhxndelwal/nirmala">GitHub</a></li><li><a href="https://pypi.org/project/nirmala/">PyPI</a></li><li><a href="https://github.com/parthkhxndelwal/nirmala/blob/main/CHANGELOG.md">Changelog</a></li><li><a href="https://github.com/parthkhxndelwal/nirmala/discussions">Discussions</a></li></ul></div>
+      <div><h3>More</h3><ul><li><a href="https://github.com/parthkhxndelwal/nirmala/tree/main/examples">Examples</a></li><li><a href="https://github.com/parthkhxndelwal/nirmala/blob/main/CONTRIBUTING.md">Contributing</a></li><li><a href="https://github.com/parthkhxndelwal/nirmala/blob/main/SECURITY.md">Security</a></li><li><a href="https://www.parth.engineer">parth.engineer</a></li></ul></div>
     </div>
-    <div class="copyright"><span>© 2026 Parth Khandelwal · Apache-2.0</span><button class="theme" type="button" id="theme">Theme</button></div>
+    <div class="copyright"><span>© 2026 Parth Khandelwal · Apache-2.0</span><button class="theme" type="button" id="theme">Toggle theme</button></div>
   </div></div>
 </footer>
 
 <script>
 (() => {
-  // tabs
   const tabs = document.querySelectorAll('.tab');
   tabs.forEach(t => t.addEventListener('click', () => {
     tabs.forEach(x => x.setAttribute('aria-selected', String(x === t)));
     document.querySelectorAll('.panel').forEach(p => p.hidden = p.dataset.panel !== t.dataset.tab);
   }));
-  // copy
   document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; }
     catch { b.textContent = 'Select it'; }
     setTimeout(() => b.textContent = 'Copy', 1400);
   }));
-  // reveal + bars
-  const fill = () => document.querySelectorAll('.bar i').forEach(i => i.style.width = i.dataset.w + '%');
+
+  const rows = [...document.querySelectorAll('.f')];
+  const marks = f => document.querySelectorAll(`mark[data-for="${f}"]`);
+  const stamp = document.getElementById('stamp'), meter = document.getElementById('meter'), conf = document.getElementById('conf');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let timers = [];
+  const final = () => {
+    rows.forEach(r => r.dataset.state = 'done');
+    document.querySelectorAll('mark').forEach(m => m.classList.add('lit'));
+    meter.style.width = '98%'; conf.textContent = '98'; stamp.textContent = 'approve'; stamp.classList.add('on');
+  };
+  const play = () => {
+    timers.forEach(clearTimeout); timers = [];
+    rows.forEach(r => { r.dataset.state = 'wait'; r.classList.remove('focus'); });
+    document.querySelectorAll('mark').forEach(m => m.classList.remove('lit', 'hot'));
+    meter.style.width = '0'; conf.textContent = '–'; stamp.textContent = 'pending'; stamp.classList.remove('on');
+    if (reduce) return final();
+    let t = 300;
+    rows.forEach(r => {
+      const f = r.dataset.field;
+      timers.push(setTimeout(() => { r.dataset.state = 'said'; r.classList.add('focus'); }, t));
+      timers.push(setTimeout(() => { marks(f).forEach(m => m.classList.add('hot')); }, t + 380));
+      timers.push(setTimeout(() => {
+        r.dataset.state = 'done'; r.classList.remove('focus');
+        marks(f).forEach(m => { m.classList.remove('hot'); m.classList.add('lit'); });
+      }, t + 900));
+      t += 1000;
+    });
+    timers.push(setTimeout(() => { meter.style.width = '98%'; conf.textContent = '98'; }, t));
+    timers.push(setTimeout(() => { stamp.textContent = 'approve'; stamp.classList.add('on'); }, t + 700));
+  };
+  rows.forEach(r => {
+    r.addEventListener('mouseenter', () => marks(r.dataset.field).forEach(m => m.classList.add('hot')));
+    r.addEventListener('mouseleave', () => marks(r.dataset.field).forEach(m => m.classList.remove('hot')));
+  });
+  document.getElementById('replay').addEventListener('click', play);
+  const ev = document.getElementById('evidence');
   if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
-    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-  } else document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
-  setTimeout(fill, 400);
-  // theme toggle (per-viewer preference)
+    const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { play(); io.disconnect(); } }, { threshold: .35 });
+    io.observe(ev);
+  } else final();
+
   const root = document.documentElement, key = 'nirmala-theme';
   try { const saved = localStorage.getItem(key); if (saved) root.dataset.theme = saved; } catch {}
   document.getElementById('theme').addEventListener('click', () => {
