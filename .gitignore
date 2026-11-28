@@ -17,3 +17,5 @@ htmlcov/
 landing/node_modules/
 landing/.wrangler/
 landing/dist/
+_site/
+.claude/

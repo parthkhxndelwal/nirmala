@@ -9,8 +9,8 @@ copyright: Apache-2.0 · Parth Khandelwal
 theme:
   name: material
   font:
-    text: Inter
-    code: JetBrains Mono
+    text: Geist
+    code: Geist Mono
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
