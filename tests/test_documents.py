@@ -1,8 +1,8 @@
 import pytest
 
-from nirmala import Document, PasswordRequired, dedupe, select_pages
-from nirmala.documents import Page, join_pages
-from nirmala.errors import DocumentError
+from sora_agent import Document, PasswordRequired, dedupe, select_pages
+from sora_agent.documents import Page, join_pages
+from sora_agent.errors import DocumentError
 
 
 def test_open_path_and_read_pages(tmp_invoice):

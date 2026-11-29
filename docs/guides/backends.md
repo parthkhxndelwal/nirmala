@@ -9,7 +9,7 @@
   images, wait for the reply and delete the session.
 * With no `base_url` (or `OPENCODE_SERVER_URL`), it spawns `opencode serve` on a free localhost
   port. Use it as a context manager, or call `close()`, to stop the server early.
-* `NIRMALA_OPENCODE_BIN` points at a specific `opencode` executable.
+* `SORA_OPENCODE_BIN` points at a specific `opencode` executable.
 
 ## OpenAI-compatible
 
@@ -29,4 +29,4 @@ completions API. Useful where a local server cannot run, such as serverless func
 ## Your own
 
 Implement `complete(prompt, *, system, images, model, timeout) -> Completion` (and optionally
-`async acomplete`). For tests, use `nirmala.testing.FakeLLM([...replies])`.
+`async acomplete`). For tests, use `sora_agent.testing.FakeLLM([...replies])`.

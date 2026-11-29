@@ -19,3 +19,4 @@ landing/.wrangler/
 landing/dist/
 _site/
 .claude/
+.venv-sora/

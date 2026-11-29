@@ -1,17 +1,23 @@
-# nirmala
+# Sora
 
-[![PyPI](https://img.shields.io/pypi/v/nirmala.svg)](https://pypi.org/project/nirmala/)
-![Python](https://img.shields.io/pypi/pyversions/nirmala)
-[![CI](https://github.com/parthkhxndelwal/nirmala/actions/workflows/ci.yml/badge.svg)](https://github.com/parthkhxndelwal/nirmala/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/sora-agent.svg)](https://pypi.org/project/sora-agent/)
+![Python](https://img.shields.io/pypi/pyversions/sora-agent)
+[![CI](https://github.com/parthkhxndelwal/sora-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/parthkhxndelwal/sora-agent/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-nirmala is a lightweight Python library for **grounded, verifiable document extraction**. You give it
+Sora is a **data-focused agent for your CRM**. Its core is a lightweight Python engine for **grounded, verifiable document extraction**. You give it
 a PDF and a Pydantic model; it gives you back a typed, validated object **and a verdict** on whether
 you can trust it: `approve`, `review` or `reject`, with per-field confidence and the reasons behind
 every decision.
 
+> **Roadmap:** connecting any CRM as an MCP server, skills that package domain logic, and an
+> orchestrator agent that builds record pipelines with business owners in plain language.
+> Today the extraction → grounding → rules → verdict engine ships; the agent layer is next.
+
+> Formerly published as `nirmala`. Install `sora-agent` and `import sora_agent`.
+
 It grew out of a production pipeline that reads thousands of insurance policy documents and writes
-them into a CRM without a human in the loop. That job taught two lessons that nirmala is built around:
+them into a CRM without a human in the loop. That job taught two lessons that sora is built around:
 
 1. **An LLM's answer is a claim, not a fact.** Every value is snapped back to what the document
    actually prints, normalized, and checked by rules before it is allowed through.
@@ -19,13 +25,13 @@ them into a CRM without a human in the loop. That job taught two lessons that ni
    record goes to review. No error path can ever produce an approval.
 
 > [!IMPORTANT]
-> nirmala sends document text (or page images, for scans) to the model backend you choose. By
+> sora sends document text (or page images, for scans) to the model backend you choose. By
 > default that is your local [OpenCode](https://opencode.ai) server, which forwards to whichever
 > provider you signed in to. Keep that in mind for sensitive documents.
 
-## Why nirmala?
+## Why sora?
 
-| You need | nirmala gives you |
+| You need | sora gives you |
 |---|---|
 | Typed output | Any Pydantic model is the schema. Field descriptions become the prompt. |
 | Values you can trust | Verbatim snapping, choice snapping, number and date normalization. |
@@ -38,12 +44,12 @@ them into a CRM without a human in the loop. That job taught two lessons that ni
 ## Installation
 
 ```bash
-pip install nirmala            # core
-pip install 'nirmala[yaml]'    # + YAML rule files
+pip install sora-agent            # core
+pip install 'sora-agent[yaml]'    # + YAML rule files
 ```
 
-nirmala talks to models through [OpenCode](https://opencode.ai) by default. Install it and sign in
-once (`opencode auth login`); nirmala starts and stops a private `opencode serve` for you. Prefer a
+sora talks to models through [OpenCode](https://opencode.ai) by default. Install it and sign in
+once (`opencode auth login`); sora starts and stops a private `opencode serve` for you. Prefer a
 plain HTTP endpoint (OpenRouter, vLLM, Ollama)? Use `OpenAICompatibleClient` and skip OpenCode
 entirely.
 
@@ -55,8 +61,8 @@ Python 3.10+.
 from datetime import date
 from decimal import Decimal
 from pydantic import BaseModel
-import nirmala
-from nirmala import field
+import sora_agent
+from sora_agent import field
 
 class Invoice(BaseModel):
     """the tax invoice"""
@@ -66,7 +72,7 @@ class Invoice(BaseModel):
     total: Decimal | None = field("Grand total including tax", critical=True)
     currency: str | None = field("Currency", choices=["INR", "USD", "EUR"])
 
-result = nirmala.extract("invoice.pdf", Invoice, gate=nirmala.Gate(field=80, average=90))
+result = sora_agent.extract("invoice.pdf", Invoice, gate=sora_agent.Gate(field=80, average=90))
 
 result.data              # Invoice(number='INV-2026-0042', issued=date(2026, 3, 14), ...)
 result.verdict.decision  # 'approve'
@@ -76,9 +82,9 @@ result.verdict.field_confidence  # {'number': 100, 'total': 100, ...}
 ## Command line
 
 ```bash
-nirmala text policy.pdf                                    # page text, no model call
-nirmala extract invoice.pdf --schema myapp.schemas:Invoice --gate 80,90
-nirmala extract policy.pdf --schema myapp:Policy --rules rules.yaml --model opencode-go/kimi-k3.1-pro
+sora text policy.pdf                                    # page text, no model call
+sora extract invoice.pdf --schema myapp.schemas:Invoice --gate 80,90
+sora extract policy.pdf --schema myapp:Policy --rules rules.yaml --model opencode-go/kimi-k3.1-pro
 ```
 
 ## Verification: write your own rules
@@ -88,7 +94,7 @@ Rules come in three styles. Mix them freely; all of them produce the same `RuleO
 **Python decorators** for exact business logic:
 
 ```python
-from nirmala import rule
+from sora_agent import rule
 
 @rule(field="total", when="currency == 'INR'")
 def total_adds_up(ctx):
@@ -99,7 +105,7 @@ def total_adds_up(ctx):
 **Plain English**, checked by a judge model against the document (batched into one call):
 
 ```python
-from nirmala import NLRule
+from sora_agent import NLRule
 
 NLRule("The policy period is exactly one year", field="end_date", severity="block")
 ```
@@ -131,16 +137,16 @@ document scores 100 without a model call; everything else is scored by the judge
 | `approve` | none of the above |
 
 ```python
-pipe = nirmala.Pipeline(rules=[total_adds_up, *nirmala.load_rules("rules.yaml")],
-                        gate=nirmala.Gate(field=80, average=90),
-                        judge=nirmala.Judge(model="opencode-go/qwen4-max"))
+pipe = sora_agent.Pipeline(rules=[total_adds_up, *sora_agent.load_rules("rules.yaml")],
+                        gate=sora_agent.Gate(field=80, average=90),
+                        judge=sora_agent.Judge(model="opencode-go/qwen4-max"))
 result = pipe.run("policy.pdf", Policy)
 ```
 
 ## Real-world documents
 
 ```python
-ex = nirmala.Extractor(
+ex = sora_agent.Extractor(
     passwords=lambda doc: lookup_passwords(doc.metadata["customer_id"]),  # encrypted PDFs
     vision=True,                     # scanned PDFs -> page images -> vision model
     max_pages=6,                     # text budget; later pages pulled in by field hints
@@ -155,7 +161,7 @@ result = ex.extract_best(["a.pdf", "b.pdf", "c.pdf"], Policy, target="the insura
 ## Backends
 
 ```python
-from nirmala import OpenCodeClient, OpenAICompatibleClient
+from sora_agent import OpenCodeClient, OpenAICompatibleClient
 
 OpenCodeClient("opencode-go/kimi-k3.1-pro")            # spawns opencode serve
 OpenCodeClient(base_url="http://127.0.0.1:4096")       # or use a running server
@@ -164,12 +170,12 @@ OpenAICompatibleClient("openai/gpt-5.6-luna", base_url="https://openrouter.ai/ap
 ```
 
 Anything with a `complete(prompt, *, system, images, model, timeout)` method works; see
-`nirmala.llm.LLMClient`. Tests can use `nirmala.testing.FakeLLM` so they never call a model.
+`sora_agent.llm.LLMClient`. Tests can use `sora_agent.testing.FakeLLM` so they never call a model.
 
 ## Make it yours: extension points
 
-nirmala owns the generic engine; your application owns its domain. Everything domain-specific is a
-hook, so an app can rely on nirmala entirely and keep only its logic and configuration.
+sora owns the generic engine; your application owns its domain. Everything domain-specific is a
+hook, so an app can rely on sora entirely and keep only its logic and configuration.
 
 | Hook | Use it for |
 |---|---|
@@ -183,13 +189,13 @@ hook, so an app can rely on nirmala entirely and keep only its logic and configu
 ## Async and batches
 
 ```python
-result = await nirmala.aextract("invoice.pdf", Invoice)
-results = await nirmala.Pipeline().arun_many(paths, Invoice, concurrency=4)  # errors returned, not raised
+result = await sora_agent.aextract("invoice.pdf", Invoice)
+results = await sora_agent.Pipeline().arun_many(paths, Invoice, concurrency=4)  # errors returned, not raised
 ```
 
 ## Documentation
 
-Full guides, the rules cookbook and the API reference: **https://nirmala.parth.engineer/docs/**.
+Full guides, the rules cookbook and the API reference: **https://sora.parth.engineer/docs/**.
 Runnable examples live in [`examples/`](examples).
 
 ## Contributing

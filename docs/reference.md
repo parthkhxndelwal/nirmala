@@ -1,27 +1,27 @@
 # API reference
 
-::: nirmala.pipeline
+::: sora_agent.pipeline
 
-::: nirmala.extract
+::: sora_agent.extract
 
-::: nirmala.schema
+::: sora_agent.schema
 
-::: nirmala.documents
+::: sora_agent.documents
 
-::: nirmala.grounding
+::: sora_agent.grounding
 
-::: nirmala.decisions.engine
+::: sora_agent.decisions.engine
 
-::: nirmala.decisions.rules
+::: sora_agent.decisions.rules
 
-::: nirmala.decisions.judge
+::: sora_agent.decisions.judge
 
-::: nirmala.decisions.verdict
+::: sora_agent.decisions.verdict
 
-::: nirmala.llm.opencode
+::: sora_agent.llm.opencode
 
-::: nirmala.llm.openai_compat
+::: sora_agent.llm.openai_compat
 
-::: nirmala.providers
+::: sora_agent.providers
 
-::: nirmala.testing
+::: sora_agent.testing

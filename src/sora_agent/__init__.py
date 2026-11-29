@@ -1,17 +1,17 @@
-"""nirmala: grounded, verifiable document extraction.
+"""sora: grounded, verifiable document extraction.
 
 PDFs in; typed Pydantic models and an auditable verdict out.
 
 .. code-block:: python
 
-    import nirmala
+    import sora_agent
     from pydantic import BaseModel
 
     class Invoice(BaseModel):
-        number: str = nirmala.field("Invoice number", verbatim=True, critical=True)
-        total: float | None = nirmala.field("Grand total")
+        number: str = sora_agent.field("Invoice number", verbatim=True, critical=True)
+        total: float | None = sora_agent.field("Grand total")
 
-    result = nirmala.extract("invoice.pdf", Invoice, gate=nirmala.Gate())
+    result = sora_agent.extract("invoice.pdf", Invoice, gate=sora_agent.Gate())
     print(result.data, result.verdict.decision)
 """
 
@@ -30,7 +30,7 @@ from .decisions import (
     rules_from_config,
 )
 from .documents import Document, Page, dedupe, select_pages
-from .errors import DocumentError, ExtractionError, LLMError, NirmalaError, PasswordRequired
+from .errors import DocumentError, ExtractionError, LLMError, PasswordRequired, SoraError
 from .extract import ExtractionResult, Extractor
 from .grounding import Normalizers, parse_date, parse_number, snap_choice, verbatim_match
 from .llm import Image, LLMClient, OpenAICompatibleClient, OpenCodeClient
@@ -52,7 +52,7 @@ __all__ = [
     "LLMClient",
     "LLMError",
     "NLRule",
-    "NirmalaError",
+    "SoraError",
     "NormalizeContext",
     "Normalizers",
     "OpenAICompatibleClient",

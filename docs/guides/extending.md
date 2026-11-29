@@ -1,7 +1,7 @@
-# Extending nirmala
+# Extending sora
 
-nirmala owns the generic engine; your application owns its domain. Everything domain-specific is
-a hook, so an application can depend on nirmala entirely and keep only its own logic and
+sora owns the generic engine; your application owns its domain. Everything domain-specific is
+a hook, so an application can depend on sora entirely and keep only its own logic and
 configuration.
 
 | Hook | Shape |
@@ -19,4 +19,4 @@ and the field `annotation`, so it can look at neighbouring fields.
 Events: `extract.started`, `extract.text`, `extract.vision`, `extract.finished`,
 `select.finished`, `decide.finished`. A failing sink is logged and never breaks extraction.
 
-See [`examples/custom_hooks.py`](https://github.com/parthkhxndelwal/nirmala/blob/main/examples/custom_hooks.py).
+See [`examples/custom_hooks.py`](https://github.com/parthkhxndelwal/sora-agent/blob/main/examples/custom_hooks.py).

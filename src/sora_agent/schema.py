@@ -3,7 +3,7 @@
 .. code-block:: python
 
     from pydantic import BaseModel
-    from nirmala import field
+    from sora_agent import field
 
     class Invoice(BaseModel):
         number: str = field("Invoice number as printed", verbatim=True)
@@ -21,7 +21,7 @@ from typing import Any
 from pydantic import BaseModel, Field
 from pydantic.fields import FieldInfo
 
-_KEY = "nirmala"
+_KEY = "sora"
 
 
 def field(
@@ -37,7 +37,7 @@ def field(
     instructions: str | None = None,
     **kwargs: Any,
 ) -> Any:
-    """A Pydantic ``Field`` carrying nirmala's extraction options.
+    """A Pydantic ``Field`` carrying sora's extraction options.
 
     Args:
         description: What the model should extract (goes into the prompt).
@@ -64,7 +64,7 @@ def field(
 
 
 class _Extra:
-    """Carries nirmala options on a field; pydantic calls it while building JSON Schema."""
+    """Carries sora options on a field; pydantic calls it while building JSON Schema."""
 
     def __init__(
         self, options: dict[str, Any], normalize: Callable[..., Any] | None, user: Any
@@ -83,7 +83,7 @@ class _Extra:
 
 @dataclass(frozen=True)
 class FieldSpec:
-    """Everything nirmala knows about one schema field."""
+    """Everything sora knows about one schema field."""
 
     name: str
     annotation: Any

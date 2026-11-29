@@ -18,7 +18,7 @@ body:
     id: repro
     attributes:
       label: Minimal reproduction
-      description: Schema, call, and (synthetic) input. `nirmala.testing.FakeLLM` replies make this easy.
+      description: Schema, call, and (synthetic) input. `sora_agent.testing.FakeLLM` replies make this easy.
       render: python
     validations:
       required: true
@@ -26,6 +26,6 @@ body:
     id: versions
     attributes:
       label: Versions
-      placeholder: nirmala 0.1.0, Python 3.12, opencode 2.0.29, Windows 11
+      placeholder: sora 0.1.0, Python 3.12, opencode 2.0.29, Windows 11
     validations:
       required: true

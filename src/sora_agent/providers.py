@@ -1,7 +1,7 @@
-"""Extension points: plug your own infrastructure and domain logic into nirmala.
+"""Extension points: plug your own infrastructure and domain logic into sora_agent.
 
 Every hook is a small :class:`typing.Protocol` *or* a plain callable, so an
-application can supply a class, a function or a lambda.  nirmala never imports
+application can supply a class, a function or a lambda.  sora never imports
 your storage, CRM or cloud SDK — you hand it these objects instead.
 
 =====================  ==========================================================
@@ -20,14 +20,14 @@ import logging
 from collections.abc import Callable, Iterable, Mapping
 from typing import Any, Protocol, Union, runtime_checkable
 
-logger = logging.getLogger("nirmala")
+logger = logging.getLogger("sora")
 
 
 @runtime_checkable
 class PasswordProvider(Protocol):
     """Yields candidate passwords for an encrypted document.
 
-    ``document`` is the :class:`nirmala.Document` being opened; use its
+    ``document`` is the :class:`sora_agent.Document` being opened; use its
     ``name``, ``sha256`` or ``metadata`` to look passwords up.
     """
 
@@ -70,7 +70,7 @@ def emit(target: EventTarget, event: str, **data: Any) -> None:
         else:
             target(event, data)
     except Exception:  # pragma: no cover - defensive
-        logger.exception("nirmala event sink failed on %s", event)
+        logger.exception("sora event sink failed on %s", event)
 
 
 #: ``(value, context) -> value``.  ``context`` carries ``field``, ``document_text``

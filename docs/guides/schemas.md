@@ -1,6 +1,6 @@
 # Schemas
 
-A schema is any Pydantic `BaseModel`. `nirmala.field()` is a drop-in for `pydantic.Field` that
+A schema is any Pydantic `BaseModel`. `sora_agent.field()` is a drop-in for `pydantic.Field` that
 adds extraction options:
 
 | Option | Effect |

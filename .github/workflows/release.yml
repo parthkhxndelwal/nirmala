@@ -17,7 +17,7 @@ jobs:
           python-version: "3.12"
       - name: Check tag matches package version
         run: |
-          version=$(python -c "import re;print(re.search(r'\"(.+)\"', open('src/nirmala/_version.py').read())[1])")
+          version=$(python -c "import re;print(re.search(r'\"(.+)\"', open('src/sora_agent/_version.py').read())[1])")
           test "v$version" = "${GITHUB_REF_NAME}" || { echo "tag ${GITHUB_REF_NAME} != v$version"; exit 1; }
       - run: pip install build twine
       - run: python -m build
@@ -32,7 +32,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: pypi
-      url: https://pypi.org/project/nirmala/
+      url: https://pypi.org/project/sora-agent/
     permissions:
       id-token: write  # trusted publishing; no API token stored anywhere
     steps:

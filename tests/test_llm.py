@@ -4,8 +4,8 @@ from unittest.mock import patch
 
 import pytest
 
-from nirmala import Image, LLMError, OpenAICompatibleClient, OpenCodeClient
-from nirmala.llm.opencode import _assistant_text, parse_model
+from sora_agent import Image, LLMError, OpenAICompatibleClient, OpenCodeClient
+from sora_agent.llm.opencode import _assistant_text, parse_model
 
 
 def test_parse_model():
@@ -129,6 +129,6 @@ def test_openai_compatible_payload_and_retry():
 
 @pytest.mark.opencode
 def test_live_opencode_roundtrip():  # pragma: no cover - needs a signed-in opencode
-    model = os.getenv("NIRMALA_TEST_MODEL", "opencode-go/kimi-k3.1-pro")
+    model = os.getenv("SORA_TEST_MODEL", "opencode-go/kimi-k3.1-pro")
     with OpenCodeClient(model) as client:
         assert "ok" in client.complete('Reply with only: {"ok": true}').text

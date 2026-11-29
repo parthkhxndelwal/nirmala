@@ -74,7 +74,7 @@ class DecisionEngine:
         document_text: str | None = None,
         critical: Sequence[str] = (),
     ) -> Verdict:
-        """Evaluate an :class:`~nirmala.ExtractionResult` (or raw *values* + *document_text*)."""
+        """Evaluate an :class:`~sora_agent.ExtractionResult` (or raw *values* + *document_text*)."""
         ctx, critical_fields = self._context(result, values, document_text, critical)
         outcomes, nl_rules = self._code_outcomes(ctx)
         questions, to_score = self._questions(ctx, nl_rules)

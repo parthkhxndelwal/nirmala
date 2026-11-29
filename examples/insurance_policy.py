@@ -10,8 +10,8 @@ from pathlib import Path
 
 from pydantic import BaseModel
 
-import nirmala
-from nirmala import field
+import sora_agent
+from sora_agent import field
 
 HONORIFICS = ["MR.", "MRS.", "MS.", "DR.", "SMT.", "SHRI."]
 
@@ -39,8 +39,8 @@ class Policy(BaseModel):
 
 
 if __name__ == "__main__":
-    rules = nirmala.load_rules(Path(__file__).parent / "rules" / "insurance.yaml")
-    pipe = nirmala.Pipeline(rules=rules, gate=nirmala.Gate(field=80, average=90))
+    rules = sora_agent.load_rules(Path(__file__).parent / "rules" / "insurance.yaml")
+    pipe = sora_agent.Pipeline(rules=rules, gate=sora_agent.Gate(field=80, average=90))
     result = pipe.run_best(sys.argv[1:], Policy)
     print(result.document.name, result.data)
     print(result.verdict.decision, result.verdict.blockers)

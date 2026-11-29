@@ -1,4 +1,4 @@
-from nirmala.cli import main
+from sora_agent.cli import main
 
 
 def test_text_command(tmp_invoice, capsys):

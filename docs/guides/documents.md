@@ -2,7 +2,7 @@
 
 ## Scanned documents
 
-When a PDF has no text layer, nirmala renders the first `vision_pages` (default 5) pages to JPEG
+When a PDF has no text layer, sora renders the first `vision_pages` (default 5) pages to JPEG
 (longest side 1568 px) and sends them to the vision client. Use a separate client or model with
 `Extractor(vision_llm=..., vision_model=...)`, or turn this off with `vision=False`.
 

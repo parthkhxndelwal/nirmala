@@ -9,8 +9,8 @@ from decimal import Decimal
 
 from pydantic import BaseModel
 
-import nirmala
-from nirmala import field, rule
+import sora_agent
+from sora_agent import field, rule
 
 
 class Invoice(BaseModel):
@@ -34,6 +34,6 @@ def total_adds_up(ctx):
 
 
 if __name__ == "__main__":
-    result = nirmala.extract(sys.argv[1], Invoice, rules=[total_adds_up], gate=nirmala.Gate())
+    result = sora_agent.extract(sys.argv[1], Invoice, rules=[total_adds_up], gate=sora_agent.Gate())
     print(result.data)
     print(result.verdict.decision, result.verdict.blockers)

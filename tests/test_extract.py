@@ -4,10 +4,10 @@ from decimal import Decimal
 import pytest
 from pydantic import BaseModel
 
-import nirmala
-from nirmala import Document, ExtractionError, Extractor, Normalizers, field
-from nirmala.extract import parse_json_object
-from nirmala.testing import FakeLLM
+import sora_agent
+from sora_agent import Document, ExtractionError, Extractor, Normalizers, field
+from sora_agent.extract import parse_json_object
+from sora_agent.testing import FakeLLM
 
 
 class Invoice(BaseModel):
@@ -139,7 +139,7 @@ def test_events_are_emitted(invoice_pdf):
 
 
 async def test_aextract(invoice_pdf):
-    result = await nirmala.aextract(invoice_pdf, Invoice, llm=FakeLLM([REPLY]))
+    result = await sora_agent.aextract(invoice_pdf, Invoice, llm=FakeLLM([REPLY]))
     assert result.data.number == "INV-2026-0042"
 
 

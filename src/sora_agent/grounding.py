@@ -225,7 +225,7 @@ class Normalizers:
     """Which normalizer runs for each field.
 
     Resolution order for a field: ``by_field[name]`` -> the field's own
-    ``nirmala_field(normalize=...)`` -> ``by_type[annotation]`` -> unchanged.
+    ``sora_field(normalize=...)`` -> ``by_type[annotation]`` -> unchanged.
     Pass ``None`` as a value to switch a default off.
 
     >>> norms = Normalizers(by_field={"policy_no": str.upper}, by_type={date: my_date_parser})

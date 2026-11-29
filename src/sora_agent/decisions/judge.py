@@ -24,10 +24,10 @@ from collections.abc import Mapping
 from dataclasses import dataclass, field
 from typing import Any
 
-from ..errors import NirmalaError
+from ..errors import SoraError
 from ..llm.base import LLMClient, acomplete
 
-logger = logging.getLogger("nirmala.judge")
+logger = logging.getLogger("sora_agent.judge")
 
 JUDGE_SYSTEM = (
     "You are a strict verification judge. You answer typed questions about a document "
@@ -50,9 +50,9 @@ class Decision:
 
 
 class Judge:
-    """Answers typed questions with any :class:`~nirmala.llm.LLMClient`.
+    """Answers typed questions with any :class:`~sora_agent.llm.LLMClient`.
 
-    Defaults to :class:`~nirmala.llm.OpenCodeClient`, so the judge can run on a
+    Defaults to :class:`~sora_agent.llm.OpenCodeClient`, so the judge can run on a
     different (often stronger) model than extraction: ``Judge(model="opencode-go/qwen4-max")``.
     """
 
@@ -127,7 +127,7 @@ def _parse(
     latency = max(0, int((time.monotonic() - started) * 1000))
     try:
         body = parse_json_object(text)
-    except NirmalaError as exc:
+    except SoraError as exc:
         return Decision(ok=False, error=str(exc), model=model, latency_ms=latency)
     answers_obj = body.get("answers")
     raw_answers: dict[str, Any] = answers_obj if isinstance(answers_obj, dict) else body

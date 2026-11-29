@@ -1,13 +1,13 @@
-"""Exceptions raised by nirmala."""
+"""Exceptions raised by sora_agent."""
 
 from __future__ import annotations
 
 
-class NirmalaError(Exception):
-    """Base class for every nirmala error."""
+class SoraError(Exception):
+    """Base class for every sora error."""
 
 
-class DocumentError(NirmalaError):
+class DocumentError(SoraError):
     """A document could not be opened, read or rendered."""
 
 
@@ -20,9 +20,9 @@ class PasswordRequired(DocumentError):
         self.tried = tried
 
 
-class LLMError(NirmalaError):
+class LLMError(SoraError):
     """The language model backend failed or returned nothing usable."""
 
 
-class ExtractionError(NirmalaError):
+class ExtractionError(SoraError):
     """Extraction produced no usable fields (no silent fallback exists)."""

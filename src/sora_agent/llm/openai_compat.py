@@ -92,7 +92,7 @@ class OpenAICompatibleClient:
             headers={
                 "Content-Type": "application/json",
                 "Authorization": f"Bearer {self.api_key}",
-                "User-Agent": "nirmala",
+                "User-Agent": "sora",
             },
             method="POST",
         )

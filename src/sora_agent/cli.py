@@ -1,8 +1,8 @@
-"""``nirmala`` command line.
+"""``sora`` command line.
 
-nirmala text policy.pdf                       # page text, no model call
-nirmala extract invoice.pdf --schema app.schemas:Invoice
-nirmala extract policy.pdf --schema app:Policy --rules rules.yaml --gate 80,90
+sora text policy.pdf                       # page text, no model call
+sora extract invoice.pdf --schema app.schemas:Invoice
+sora extract policy.pdf --schema app:Policy --rules rules.yaml --gate 80,90
 """
 
 from __future__ import annotations
@@ -27,9 +27,9 @@ def _load_schema(spec: str) -> Any:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        prog="nirmala", description="Grounded, verifiable document extraction."
+        prog="sora", description="Grounded, verifiable document extraction."
     )
-    parser.add_argument("--version", action="version", version=f"nirmala {__version__}")
+    parser.add_argument("--version", action="version", version=f"sora {__version__}")
     sub = parser.add_subparsers(dest="command", required=True)
 
     text = sub.add_parser("text", help="print the text of each page")

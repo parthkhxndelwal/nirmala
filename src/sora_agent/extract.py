@@ -19,7 +19,7 @@ from .llm.base import Completion, Image, LLMClient, acomplete
 from .providers import EventTarget, NormalizeContext, PasswordSource, PostProcessor, emit
 from .schema import FieldSpec, build_prompt, field_specs
 
-logger = logging.getLogger("nirmala.extract")
+logger = logging.getLogger("sora_agent.extract")
 
 T = TypeVar("T", bound=BaseModel)
 
@@ -49,7 +49,7 @@ class ExtractionResult(Generic[T]):
     notes: dict[str, str] = field(default_factory=dict)
     validation_errors: list[dict[str, Any]] = field(default_factory=list)
     usage: dict[str, Any] = field(default_factory=dict)
-    verdict: Any = None  #: set by :class:`nirmala.Pipeline` / ``extract(..., rules=)``
+    verdict: Any = None  #: set by :class:`sora_agent.Pipeline` / ``extract(..., rules=)``
 
     @property
     def ok(self) -> bool:
@@ -83,8 +83,8 @@ class Extractor:
     """Configurable extraction engine.
 
     Args:
-        llm: Any :class:`~nirmala.llm.LLMClient`.  Defaults to
-            :class:`~nirmala.llm.OpenCodeClient` (spawns ``opencode serve``).
+        llm: Any :class:`~sora_agent.llm.LLMClient`.  Defaults to
+            :class:`~sora_agent.llm.OpenCodeClient` (spawns ``opencode serve``).
         vision_llm: Client/model used when a PDF has no text layer
             (defaults to *llm*).
         vision_model: Model id passed to the vision client, if different.
@@ -94,8 +94,8 @@ class Extractor:
         vision: Render scanned PDFs to images instead of failing.
         vision_pages: Pages rendered for the vision path.
         passwords: Candidate passwords (list, callable or
-            :class:`~nirmala.providers.PasswordProvider`).
-        normalizers: :class:`~nirmala.grounding.Normalizers` overrides.
+            :class:`~sora_agent.providers.PasswordProvider`).
+        normalizers: :class:`~sora_agent.grounding.Normalizers` overrides.
         postprocessors: ``(record, document_text) -> record`` hooks run after
             normalization (derived fields, domain fixes).
         instructions: Extra prompt rules applied to every extraction.

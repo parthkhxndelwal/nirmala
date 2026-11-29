@@ -10,7 +10,7 @@ from .llm.base import Completion, Image
 
 
 class FakeLLM:
-    """An :class:`~nirmala.llm.LLMClient` that replies from a script.
+    """An :class:`~sora_agent.llm.LLMClient` that replies from a script.
 
     ``replies`` may be strings, dicts (sent as JSON) or a callable
     ``(prompt, images) -> str | dict``.  Every call is recorded in ``calls``.

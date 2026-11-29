@@ -1,4 +1,4 @@
-"""The one interface nirmala needs from a language model."""
+"""The one interface sora needs from a language model."""
 
 from __future__ import annotations
 
@@ -34,7 +34,7 @@ class Completion:
 class LLMClient(Protocol):
     """Anything that turns a prompt (plus optional images) into text.
 
-    Implement ``complete``; ``acomplete`` is optional (nirmala falls back to
+    Implement ``complete``; ``acomplete`` is optional (sora falls back to
     running ``complete`` in a worker thread).
     """
 

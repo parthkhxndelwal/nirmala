@@ -16,7 +16,7 @@ from typing import Any, Union
 from .errors import DocumentError, PasswordRequired
 from .providers import PasswordSource, resolve_passwords
 
-logger = logging.getLogger("nirmala.documents")
+logger = logging.getLogger("sora_agent.documents")
 
 #: A scan prints no text on its first pages; stop probing after this many.
 SCANNED_PROBE_PAGES = 3
@@ -36,7 +36,7 @@ class Document:
 
     Build one with :meth:`Document.open` (path, bytes or file object).
     ``metadata`` is yours: put ids, filenames or anything your
-    :class:`~nirmala.providers.PasswordProvider` needs.
+    :class:`~sora_agent.providers.PasswordProvider` needs.
     """
 
     content: bytes

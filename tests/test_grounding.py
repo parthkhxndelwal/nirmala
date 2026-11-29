@@ -3,9 +3,9 @@ from decimal import Decimal
 
 import pytest
 
-from nirmala import Normalizers, parse_date, parse_number, snap_choice, verbatim_match
-from nirmala.grounding import call_normalizer, date_spellings, verbatim_with_prefixes
-from nirmala.providers import NormalizeContext
+from sora_agent import Normalizers, parse_date, parse_number, snap_choice, verbatim_match
+from sora_agent.grounding import call_normalizer, date_spellings, verbatim_with_prefixes
+from sora_agent.providers import NormalizeContext
 
 TEXT = "Bill To: MR. KAPIL MITTAL\nNominee: Son   of insured\nPERSON listed"
 

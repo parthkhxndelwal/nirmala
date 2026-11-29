@@ -8,7 +8,7 @@ A `DecisionEngine` (or `Pipeline(rules=..., gate=...)`) evaluates an extraction 
 === "Python"
 
     ```python
-    from nirmala import rule
+    from sora_agent import rule
 
     @rule(field="total", when="currency == 'INR'", severity="block")
     def total_adds_up(ctx):
@@ -23,7 +23,7 @@ A `DecisionEngine` (or `Pipeline(rules=..., gate=...)`) evaluates an extraction 
 === "Plain English"
 
     ```python
-    from nirmala import NLRule
+    from sora_agent import NLRule
     NLRule("The policy period is exactly one year", field="end_date")
     ```
 
@@ -43,8 +43,8 @@ A `DecisionEngine` (or `Pipeline(rules=..., gate=...)`) evaluates an extraction 
         severity: reject
     ```
 
-    Load with `nirmala.load_rules("rules.yaml")` (needs `nirmala[yaml]`) or
-    `nirmala.rules_from_config(list_of_dicts)`.
+    Load with `sora_agent.load_rules("rules.yaml")` (needs `sora-agent[yaml]`) or
+    `sora_agent.rules_from_config(list_of_dicts)`.
 
 ## Expressions
 
@@ -65,7 +65,7 @@ names are `None`, and comparisons against `None` are false.
 ## Confidence gates
 
 ```python
-nirmala.Gate(field=80, average=90, critical=None, require_critical=True)
+sora_agent.Gate(field=80, average=90, critical=None, require_critical=True)
 ```
 
 Each extracted value gets a score: **100** when it is visibly printed in the document (a string
@@ -76,12 +76,12 @@ every unscored field scores 0: the gate fails closed.
 
 ## The judge
 
-`nirmala.Judge(llm=None, model=None)` sends typed questions (`boolean`, `number`, `choice`,
+`sora_agent.Judge(llm=None, model=None)` sends typed questions (`boolean`, `number`, `choice`,
 `text`) with the evidence, and keeps only answers that match their declared type. Use it directly
 for your own checks:
 
 ```python
-judge = nirmala.Judge(model="opencode-go/qwen4-max")
+judge = sora_agent.Judge(model="opencode-go/qwen4-max")
 decision = judge.decide({"document_text": text}, {
     "is_signed": {"type": "boolean", "prompt": "Is the document signed?"},
     "kind": {"type": "choice", "choices": ["invoice", "receipt"], "prompt": "What is it?"},

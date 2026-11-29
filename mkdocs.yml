@@ -1,8 +1,8 @@
-site_name: nirmala
+site_name: Sora
 site_description: Grounded, verifiable document extraction for Python
-site_url: https://nirmala.parth.engineer/docs/
-repo_url: https://github.com/parthkhxndelwal/nirmala
-repo_name: parthkhxndelwal/nirmala
+site_url: https://sora.parth.engineer/docs/
+repo_url: https://github.com/parthkhxndelwal/sora-agent
+repo_name: parthkhxndelwal/sora-agent
 edit_uri: edit/main/docs/
 copyright: Apache-2.0 · Parth Khandelwal
 
@@ -43,7 +43,7 @@ nav:
       - Rules & decisions: guides/rules.md
       - Real-world PDFs: guides/documents.md
       - Backends: guides/backends.md
-      - Extending nirmala: guides/extending.md
+      - Extending sora: guides/extending.md
   - API reference: reference.md
   - Changelog: changelog.md
 

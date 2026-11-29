@@ -11,7 +11,7 @@ body:
   - type: textarea
     id: proposal
     attributes:
-      label: What would you like nirmala to do?
+      label: What would you like sora to do?
   - type: textarea
     id: alternatives
     attributes:

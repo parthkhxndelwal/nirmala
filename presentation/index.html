@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sora · walkthrough</title>
+<link rel="icon" href="../landing/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f7f8; --raised:#fff; --line:#d6dade; --soft:rgba(214,218,222,.6);
+  --ink:#0f172a; --text:#0a0a0a; --muted:#55566a; --faint:#696a78;
+  --accent:#6c47ff; --accent-soft:rgba(108,71,255,.09); --mark:rgba(108,71,255,.16);
+  --brand:#f0561a; --ok:#0b7a43; --warn:#9a5b00; --bad:#c0261b;
+  --k:#7e3ced; --s:#00806f; --c:#5f6b7d; --f:#2252d9; --n:#0270ad;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:"Geist",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+code,pre,.mono{font-family:"Geist Mono",ui-monospace,monospace}
+.stage{display:grid;grid-template-columns:67fr 33fr;height:100vh;width:100vw}
+
+/* ---------- left: slides ---------- */
+.deck{position:relative;overflow:hidden;border-right:.8px solid var(--line);
+  background-image:linear-gradient(45deg,var(--soft) 12.5%,transparent 0,transparent 50%,var(--soft) 0,var(--soft) 62.5%,transparent 0,transparent);background-size:8px 8px}
+.sheet{position:absolute;inset:28px;background:var(--bg);border:.8px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;justify-content:space-between;padding:16px 26px;border-bottom:.8px solid var(--soft);font-size:14px;color:var(--muted)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--ink);font-size:16px;letter-spacing:-.3px}
+.brand svg{width:26px;height:26px}
+.top .url{font-family:"Geist Mono",monospace;font-size:12.5px;color:var(--faint)}
+.slides{position:relative;flex:1}
+.slide{position:absolute;inset:0;padding:5.5vh 4.2vw;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .5s var(--ease),transform .6s var(--ease)}
+.slide.on{opacity:1;transform:none;pointer-events:auto}
+h1{font-size:clamp(34px,4.6vw,72px);line-height:1.02;letter-spacing:-.045em;font-weight:500;color:var(--ink);max-width:14ch}
+h2{font-size:clamp(26px,2.9vw,44px);line-height:1.08;letter-spacing:-.035em;font-weight:500;color:var(--ink);max-width:22ch}
+em{font-style:normal;color:var(--accent)}
+.lede{font-size:clamp(15px,1.3vw,20px);line-height:1.55;color:var(--muted);max-width:52ch;margin-top:2.2vh}
+.lede b{color:var(--text);font-weight:500}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);border:.8px solid var(--line);border-radius:999px;padding:5px 12px 5px 6px;background:var(--raised);margin-bottom:3vh;width:max-content}
+.pill b{background:var(--accent);color:#fff;border-radius:999px;padding:1px 8px;font-weight:500;font-size:12px}
+.install{display:inline-flex;gap:12px;font-family:"Geist Mono",monospace;font-size:clamp(14px,1.2vw,18px);border:.8px solid var(--line);background:var(--raised);border-radius:12px;padding:12px 18px;margin-top:3.5vh;width:max-content}
+.install span{color:var(--faint)}
+.reveal>*{opacity:0;transform:translateY(10px);transition:opacity .45s var(--ease),transform .5s var(--ease)}
+.reveal>.in{opacity:1;transform:none}
+
+/* pain */
+.pains{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:4vh}
+.pain{background:var(--raised);border:.8px solid var(--line);border-radius:14px;padding:20px}
+.pain .q{font-family:"Geist Mono",monospace;font-size:13px;color:var(--faint)}
+.pain .q s{text-decoration-color:var(--bad);text-decoration-thickness:1.5px}
+.pain p{margin-top:10px;color:var(--ink);font-weight:500;font-size:clamp(14px,1.15vw,17px);line-height:1.4}
+
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:4.5vh;border:.8px solid var(--line);border-radius:16px;overflow:hidden;background:var(--raised)}
+.step{padding:22px 20px;border-right:.8px solid var(--soft);position:relative}
+.step:last-child{border-right:0}
+.step .n{font-family:"Geist Mono",monospace;font-size:12px;color:var(--accent)}
+.step h3{font-size:clamp(16px,1.3vw,20px);font-weight:500;color:var(--ink);margin-top:10px;letter-spacing:-.2px}
+.step p{color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.5;margin-top:6px}
+.step.lit{background:var(--accent-soft)}
+
+/* evidence */
+.evidence{display:grid;grid-template-columns:1fr 1fr;border:.8px solid var(--line);border-radius:16px;overflow:hidden;margin-top:3.5vh;background:var(--raised);box-shadow:0 24px 48px -30px rgba(15,23,42,.3)}
+.doc{padding:22px 24px;border-right:.8px solid var(--line);font-family:"Geist Mono",monospace;font-size:clamp(11px,.9vw,13.5px);line-height:2;color:var(--muted)}
+.doc .co{font-family:"Geist",sans-serif;font-weight:600;font-size:clamp(13px,1.05vw,16px);color:var(--ink);line-height:1.3}
+.doc .sub{font-size:.8em;color:var(--faint);text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px}
+.ln{display:flex;justify-content:space-between;gap:10px;padding:2px 0;border-bottom:.8px dashed var(--soft)}
+.ln span:first-child{color:var(--faint)}
+.tear{border-top:.8px dashed var(--line);margin:10px -24px 6px;text-align:center;font-size:.8em;color:var(--faint)}
+mark{background:transparent;color:inherit;border-radius:4px;padding:1px 3px;margin:0 -3px;transition:all .45s var(--ease)}
+mark.lit{background:var(--mark);color:var(--text)}
+mark.hot{background:var(--accent);color:#fff}
+.fields{display:flex;flex-direction:column;background:var(--bg)}
+.f{display:grid;grid-template-columns:76px 1fr auto;gap:2px 10px;padding:11px 16px;border-bottom:.8px solid var(--soft);align-items:baseline;transition:background .25s}
+.f.focus{background:var(--accent-soft)}
+.f .k{font-family:"Geist Mono",monospace;font-size:11.5px;color:var(--faint)}
+.f .v{font-family:"Geist Mono",monospace;font-size:clamp(11.5px,.95vw,14px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.f .v s{color:var(--faint);text-decoration-color:var(--bad);margin-right:8px}
+.f .sc{font-family:"Geist Mono",monospace;font-size:12px;color:var(--muted)}
+.f .why{grid-column:2/4;font-size:12px;color:var(--faint)}
+.f .why b{color:var(--accent);font-weight:500}
+.f[data-s="wait"] .v,.f[data-s="wait"] .why,.f[data-s="wait"] .sc,.f[data-s="said"] .why,.f[data-s="said"] .sc{opacity:0}
+.f .v,.f .why,.f .sc{transition:opacity .3s}
+.verdict{margin-top:auto;display:flex;align-items:center;gap:12px;padding:14px 16px;border-top:.8px solid var(--line)}
+.verdict .lbl{font-size:12px;color:var(--faint)}
+.meter{flex:1;height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--accent);transition:width 1s var(--ease)}
+.stamp{display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:13px;padding:4px 12px;border-radius:999px;color:var(--faint);background:var(--soft);transition:all .4s var(--ease)}
+.stamp::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.stamp.approve{color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.stamp.review{color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,transparent)}
+.stamp.reject{color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+
+/* code */
+.codegrid{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;margin-top:3.5vh;align-items:start}
+pre{background:var(--raised);border:.8px solid var(--line);border-radius:14px;padding:18px 20px;font-size:clamp(11px,.92vw,14px);line-height:1.7;overflow:hidden}
+.t-k{color:var(--k)}.t-s{color:var(--s)}.t-c{color:var(--c);font-style:italic}.t-f{color:var(--f)}.t-n{color:var(--n)}
+.hl{display:inline-block;width:100%;background:var(--accent-soft);border-radius:4px;box-shadow:-20px 0 0 var(--accent-soft),20px 0 0 var(--accent-soft)}
+.notes{display:flex;flex-direction:column;gap:2px}
+.note{padding:14px 0;border-bottom:.8px solid var(--soft)}
+.note:last-child{border:0}
+.note h3{font-size:clamp(15px,1.2vw,18px);font-weight:500;color:var(--ink)}
+.note p{color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.5;margin-top:4px}
+.note code,.lede code{font-size:.88em;background:var(--accent-soft);color:var(--accent);border-radius:5px;padding:1px 6px}
+
+/* registers */
+.reg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:3.5vh}
+.reg>div{background:var(--raised);border:.8px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.reg .h{padding:14px 16px;border-bottom:.8px solid var(--soft)}
+.reg .h b{font-weight:500;color:var(--ink)}
+.reg .h span{display:block;font-size:13px;color:var(--faint);margin-top:2px}
+.reg pre{border:0;border-radius:0;flex:1;font-size:clamp(10.5px,.82vw,13px);background:var(--bg)}
+
+/* outcomes */
+.outs{display:grid;grid-template-columns:repeat(3,1fr);border:.8px solid var(--line);border-radius:16px;overflow:hidden;margin-top:4vh;background:var(--raised)}
+.outs>div{padding:24px;border-right:.8px solid var(--line)}
+.outs>div:last-child{border:0}
+.outs p{margin-top:14px;color:var(--muted);line-height:1.55;font-size:clamp(13px,1.05vw,16px)}
+.gate{margin-top:3vh;font-family:"Geist Mono",monospace;font-size:clamp(12px,1vw,15px);color:var(--muted);background:var(--raised);border:.8px solid var(--line);border-radius:12px;padding:12px 16px;width:max-content}
+
+/* ledger */
+.ledger{margin-top:3vh;border:.8px solid var(--line);border-radius:16px;overflow:hidden;background:var(--raised)}
+.lrow{display:grid;grid-template-columns:1fr 1.3fr;gap:20px;padding:13px 20px;border-bottom:.8px solid var(--soft);align-items:center}
+.lrow:last-child{border:0}
+.lrow .b{font-weight:500;color:var(--ink);font-size:clamp(13px,1.05vw,16px)}
+.lrow .b small{display:block;font-weight:400;color:var(--faint);font-size:.82em}
+.lrow .x{color:var(--muted);font-size:clamp(12.5px,.98vw,15px);line-height:1.45}
+.lrow code{font-size:.88em;color:var(--accent);background:var(--accent-soft);border-radius:5px;padding:1px 5px}
+
+/* end */
+.end{background:#3c3c3f;color:#fff;border-radius:16px;padding:6vh 4vw;position:relative;overflow:hidden}
+.end::before{content:"";position:absolute;inset:20px;border:.8px solid rgba(255,255,255,.12);pointer-events:none}
+.end h2{color:#fff}
+.end .lede{color:rgba(255,255,255,.8)}
+.end .install{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.2);color:#fff}
+.end .install span{color:rgba(255,255,255,.6)}
+.links{display:flex;gap:22px;margin-top:3vh;font-family:"Geist Mono",monospace;font-size:14px;color:rgba(255,255,255,.85);position:relative}
+.end svg.big{position:absolute;right:-30px;bottom:-60px;width:340px;opacity:.16}
+
+/* footer of sheet */
+.foot{display:flex;align-items:center;gap:14px;padding:12px 26px;border-top:.8px solid var(--soft);font-size:12.5px;color:var(--faint)}
+.dots{display:flex;gap:6px}
+.dots button{width:8px;height:8px;border-radius:50%;border:0;background:var(--line);cursor:pointer;transition:all .3s var(--ease)}
+.dots button.on{background:var(--ink);width:22px;border-radius:5px}
+.foot .title{margin-left:auto;font-family:"Geist Mono",monospace}
+
+/* ---------- right: camera ---------- */
+.cam{position:relative;background:#0c0c0e;overflow:hidden}
+.cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cam.mirror video{transform:scaleX(-1)}
+.cam .empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#a6a7b3;font-size:14px;padding:24px;line-height:1.6}
+.cam .empty button{margin-top:14px;background:#f4f4f6;color:#0a0a0a;border:0;border-radius:999px;padding:9px 16px;font:inherit;font-weight:500;cursor:pointer}
+.tag{position:absolute;left:18px;bottom:18px;display:flex;align-items:center;gap:10px;background:rgba(12,12,14,.6);backdrop-filter:blur(10px);color:#fff;border-radius:12px;padding:10px 14px;font-size:14px}
+.tag b{font-weight:600}
+.tag span{display:block;font-size:12px;color:rgba(255,255,255,.7)}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--brand)}
+
+/* control bar (hidden while recording with H) */
+.ctrl{position:fixed;right:12px;top:12px;z-index:9;display:flex;gap:6px;align-items:center;background:rgba(12,12,14,.7);backdrop-filter:blur(10px);border-radius:12px;padding:6px;color:#fff;font-size:12px;transition:opacity .3s}
+.ctrl select,.ctrl button{background:rgba(255,255,255,.1);color:#fff;border:0;border-radius:8px;padding:6px 9px;font:inherit;cursor:pointer;max-width:170px}
+.ctrl option{color:#000}
+.hide .ctrl,.hide .hint{opacity:0;pointer-events:none}
+.hint{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);font-size:12px;color:var(--faint);background:var(--raised);border:.8px solid var(--line);border-radius:999px;padding:4px 12px;z-index:9;transition:opacity .3s}
+</style>
+</head>
+<body>
+<div class="stage">
+  <section class="deck">
+    <div class="sheet">
+      <div class="top">
+        <span class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7.2 24.5C7.2 15 9 9.6 12.6 9.6c3.4 0 4.6 3.8 6 7.6 1 2.7 2.2 3.9 3.5 3.2 1.2-.7 1.6-2.6 1.6-5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25.4" cy="10.6" r="2" fill="#f0561a"/></svg>sora</span>
+        <span class="url">sora.parth.engineer</span>
+      </div>
+
+      <div class="slides">
+        <!-- 1 -->
+        <section class="slide" data-title="Intro">
+          <span class="pill"><b>v0.1.0</b> Open source · Apache-2.0 · Python 3.10+</span>
+          <h1>PDFs in. Typed data <em>and a verdict</em> out.</h1>
+          <p class="lede">sora pulls Pydantic models out of messy real-world PDFs, then <b>proves every value against the page</b> and your own rules.</p>
+          <span class="install"><span>$</span>pip install sora-agent</span>
+        </section>
+
+        <!-- 2 -->
+        <section class="slide" data-title="The problem">
+          <h2>LLM extraction is easy. <em>Trusting it</em> is the hard part.</h2>
+          <div class="pains reveal">
+            <div class="pain"><div class="q"><s>Kapil Mittal</s> → MR. KAPIL MITTAL</div><p>The model "cleans up" values that should be copied exactly.</p></div>
+            <div class="pain"><div class="q">premium: <s>4,272.03</s> → 5,041.00</div><p>It grabs the wrong number when two look alike.</p></div>
+            <div class="pain"><div class="q">kind: "Car package"</div><p>It invents labels your system doesn't have.</p></div>
+          </div>
+          <p class="lede">Each of these looks fine in JSON. Each one is bad data in your CRM.</p>
+        </section>
+
+        <!-- 3 -->
+        <section class="slide" data-title="How it works">
+          <h2>Four steps, every document</h2>
+          <div class="flow reveal">
+            <div class="step"><span class="n">01 · read</span><h3>Open the PDF</h3><p>Text layer, password unlock, or vision fallback for scans.</p></div>
+            <div class="step"><span class="n">02 · extract</span><h3>Fill the schema</h3><p>Your Pydantic model becomes the prompt. Any model via OpenCode.</p></div>
+            <div class="step"><span class="n">03 · ground</span><h3>Check the page</h3><p>Snap values to printed text, parse dates and numbers, match choices.</p></div>
+            <div class="step"><span class="n">04 · decide</span><h3>Issue a verdict</h3><p>Rules + judge + confidence gate → approve, review or reject.</p></div>
+          </div>
+        </section>
+
+        <!-- 4 -->
+        <section class="slide" data-title="Grounding, live" data-demo>
+          <h2>Every value, traced back to the page</h2>
+          <div class="evidence">
+            <div class="doc">
+              <div class="co">Sunrise General Insurance Co. Ltd.</div>
+              <div class="sub">Private car package policy · schedule</div>
+              <div class="ln"><span>Policy No.</span><mark data-for="number">SGI/MT/26/0041977</mark></div>
+              <div class="ln"><span>Insured</span><mark data-for="insured">MR. KAPIL MITTAL</mark></div>
+              <div class="ln"><span>Period</span><span><mark data-for="start">14-Mar-2026</mark> to 13-Mar-2027</span></div>
+              <div class="ln"><span>Cover</span><mark data-for="kind">Private Car Package</mark></div>
+              <div class="tear">pages 2 to 8: terms &amp; conditions</div>
+              <div class="ln"><span>Net premium</span><span>4,272.03</span></div>
+              <div class="ln"><span>GST @ 18%</span><span>768.97</span></div>
+              <div class="ln"><span>Total premium</span><mark data-for="premium">₹ 5,041.00</mark></div>
+            </div>
+            <div class="fields">
+              <div class="f" data-field="number"><span class="k">number</span><span class="v">SGI/MT/26/0041977</span><span class="sc">100</span><span class="why"><b>verbatim</b> · printed on p. 1</span></div>
+              <div class="f" data-field="insured"><span class="k">insured</span><span class="v"><s>Kapil Mittal</s>MR. KAPIL MITTAL</span><span class="sc">100</span><span class="why"><b>snapped</b> to the printed text</span></div>
+              <div class="f" data-field="start"><span class="k">start</span><span class="v">2026-03-14</span><span class="sc">100</span><span class="why"><b>date</b> · printed as 14-Mar-2026</span></div>
+              <div class="f" data-field="premium"><span class="k">premium</span><span class="v">5041.00</span><span class="sc">100</span><span class="why"><b>hint</b> pulled in p. 9 · net + GST ✓</span></div>
+              <div class="f" data-field="kind"><span class="k">kind</span><span class="v"><s>Car package</s>Motor</span><span class="sc">94</span><span class="why"><b>choice</b> snapped · judge confirms</span></div>
+              <div class="verdict"><span class="lbl">verdict</span><span class="meter"><i></i></span><span class="mono conf" style="font-size:12px;color:var(--muted)">–</span><span class="stamp">pending</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5 -->
+        <section class="slide" data-title="The code">
+          <h2>Your schema <em>is</em> the prompt</h2>
+          <div class="codegrid">
+<pre><code><span class="t-k">class</span> <span class="t-f">Policy</span>(BaseModel):
+    number: str = field(<span class="t-s">"Policy number"</span>,
+        <span class="hl">verbatim=<span class="t-n">True</span>, critical=<span class="t-n">True</span>)</span>
+    insured: str = field(<span class="t-s">"Insured"</span>, verbatim=<span class="t-n">True</span>)
+    start: date = field(<span class="t-s">"Start date"</span>, critical=<span class="t-n">True</span>)
+    premium: Decimal = field(<span class="t-s">"Total premium"</span>,
+        <span class="hl">hint=<span class="t-s">r"total premium"</span>)</span>
+    kind: str = field(<span class="t-s">"Line of business"</span>,
+        <span class="hl">choices=[<span class="t-s">"Motor"</span>, <span class="t-s">"Health"</span>])</span>
+
+result = sora_agent.<span class="t-f">extract</span>(<span class="t-s">"policy.pdf"</span>, Policy)
+result.data            <span class="t-c"># Policy(...)</span>
+result.verdict.decision <span class="t-c"># 'approve'</span></code></pre>
+            <div class="notes reveal">
+              <div class="note"><h3><code>verbatim</code></h3><p>Must match printed text exactly, or it's flagged.</p></div>
+              <div class="note"><h3><code>hint</code></h3><p>A regex that pulls the right page into the prompt.</p></div>
+              <div class="note"><h3><code>choices</code></h3><p>Snaps free text to your allowed labels.</p></div>
+              <div class="note"><h3><code>critical</code></h3><p>Can't be approved if this field is doubtful.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6 -->
+        <section class="slide" data-title="Rules">
+          <h2>Rules in whichever form fits the owner</h2>
+          <div class="reg reveal">
+            <div><div class="h"><b>Python</b><span>exact business logic</span></div>
+<pre><code><span class="t-f">@rule</span>(field=<span class="t-s">"premium"</span>)
+<span class="t-k">def</span> <span class="t-f">adds_up</span>(ctx):
+    <span class="t-k">return</span> abs(ctx[<span class="t-s">"net"</span>]
+      + ctx[<span class="t-s">"gst"</span>]
+      - ctx[<span class="t-s">"premium"</span>]) &lt; <span class="t-n">1</span></code></pre></div>
+            <div><div class="h"><b>Plain English</b><span>judgment, checked by a model</span></div>
+<pre><code><span class="t-f">NLRule</span>(
+  <span class="t-s">"The policy period is</span>
+<span class="t-s">   exactly one year"</span>,
+  field=<span class="t-s">"end"</span>,
+  severity=<span class="t-s">"warn"</span>,
+)</code></pre></div>
+            <div><div class="h"><b>YAML</b><span>owned by the ops team</span></div>
+<pre><code>- <span class="t-f">name</span>: period_order
+  <span class="t-f">require</span>: <span class="t-s">end_date &gt; start_date</span>
+  <span class="t-f">severity</span>: <span class="t-n">reject</span>
+- <span class="t-f">name</span>: idv_for_motor
+  <span class="t-f">when</span>: <span class="t-s">kind == 'Motor'</span>
+  <span class="t-f">require</span>: <span class="t-s">idv &gt; 0</span></code></pre></div>
+          </div>
+        </section>
+
+        <!-- 7 -->
+        <section class="slide" data-title="The verdict">
+          <h2>Three outcomes, each one explained</h2>
+          <div class="outs reveal">
+            <div><span class="stamp approve">approve</span><p>Critical fields clear their threshold, the average clears the gate, no blocking rule failed.</p></div>
+            <div><span class="stamp review">review</span><p>A rule failed, a critical field is doubtful, or the judge was unreachable. <code class="mono">verdict.blockers</code> says why.</p></div>
+            <div><span class="stamp reject">reject</span><p>A rule marked <code class="mono">severity="reject"</code> failed, like an end date before the start.</p></div>
+          </div>
+          <div class="gate">Gate(field=80, average=90)   <span style="color:var(--faint)"># fails closed: no error path can approve</span></div>
+        </section>
+
+        <!-- 8 -->
+        <section class="slide" data-title="Hard parts">
+          <h2>Built for documents that fight back</h2>
+          <div class="ledger reveal">
+            <div class="lrow"><span class="b">It's a scan<small>no text layer</small></span><span class="x">Renders pages and reads them with a vision model, same schema.</span></div>
+            <div class="lrow"><span class="b">It's password-protected<small>usually a date of birth</small></span><span class="x">Tries candidates from your <code>passwords=</code> provider.</span></div>
+            <div class="lrow"><span class="b">Five attachments<small>one is the policy</small></span><span class="x">Dedupes, picks the target, stops at <code>UNCERTAIN</code>.</span></div>
+            <div class="lrow"><span class="b">The total is on page 9<small>after the T&amp;Cs</small></span><span class="x">A field <code>hint</code> pulls that page into the prompt.</span></div>
+            <div class="lrow"><span class="b">The judge times out<small>or answers badly</small></span><span class="x">Fails closed: the record goes to <code>review</code>.</span></div>
+          </div>
+        </section>
+
+        <!-- 9 -->
+        <section class="slide" data-title="Get started">
+          <div class="end">
+            <svg class="big" viewBox="0 0 32 32" aria-hidden="true"><path d="M7.2 24.5C7.2 15 9 9.6 12.6 9.6c3.4 0 4.6 3.8 6 7.6 1 2.7 2.2 3.9 3.5 3.2 1.2-.7 1.6-2.6 1.6-5" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/><circle cx="25.4" cy="10.6" r="2" fill="#f0561a"/></svg>
+            <h2>Stop trusting extraction. Start checking it.</h2>
+            <p class="lede">Apache-2.0, no telemetry, your model.</p>
+            <span class="install"><span>$</span>pip install sora-agent</span>
+            <div class="links"><span>sora.parth.engineer</span><span>github.com/parthkhxndelwal/sora-agent</span></div>
+          </div>
+        </section>
+      </div>
+
+      <div class="foot"><span class="count mono">01 / 09</span><div class="dots"></div><span class="title">Intro</span></div>
+    </div>
+  </section>
+
+  <section class="cam mirror" id="cam">
+    <video id="video" autoplay playsinline muted></video>
+    <div class="empty" id="empty"><div>Camera is off.<br><button type="button" id="start">Turn on camera</button></div></div>
+    <div class="tag"><i></i><div><b>Parth Khandelwal</b><span>building sora</span></div></div>
+  </section>
+</div>
+
+<div class="ctrl">
+  <select id="devices" title="Camera"></select>
+  <button type="button" id="mirror">Mirror</button>
+  <button type="button" id="full">Fullscreen</button>
+</div>
+<div class="hint">← → or Space to move · R replay demo · H hide controls · F fullscreen</div>
+
+<script>
+(() => {
+  const slides=[...document.querySelectorAll('.slide')], dots=document.querySelector('.dots');
+  const count=document.querySelector('.count'), title=document.querySelector('.foot .title');
+  let i=0, timers=[];
+  slides.forEach((_,n)=>{const b=document.createElement('button');b.ariaLabel='Slide '+(n+1);b.onclick=()=>go(n);dots.append(b)});
+  const clear=()=>{timers.forEach(clearTimeout);timers=[]};
+  const later=(f,t)=>timers.push(setTimeout(f,t));
+
+  function demo(s){
+    const rows=[...s.querySelectorAll('.f')], marks=f=>s.querySelectorAll(`mark[data-for="${f}"]`);
+    const meter=s.querySelector('.meter i'), conf=s.querySelector('.conf'), stamp=s.querySelector('.stamp');
+    rows.forEach(r=>{r.dataset.s='wait';r.classList.remove('focus')});
+    s.querySelectorAll('mark').forEach(m=>m.className='');
+    meter.style.width='0';conf.textContent='–';stamp.textContent='pending';stamp.className='stamp';
+    let t=500;
+    rows.forEach(r=>{const f=r.dataset.field;
+      later(()=>{r.dataset.s='said';r.classList.add('focus')},t);
+      later(()=>marks(f).forEach(m=>m.className='hot'),t+450);
+      later(()=>{r.dataset.s='done';r.classList.remove('focus');marks(f).forEach(m=>m.className='lit')},t+1100);
+      t+=1300});
+    later(()=>{meter.style.width='98%';conf.textContent='98'},t);
+    later(()=>{stamp.textContent='approve';stamp.className='stamp approve'},t+700);
+  }
+  function enter(s){
+    s.querySelectorAll('.reveal').forEach(g=>[...g.children].forEach((c,k)=>{c.classList.remove('in');later(()=>c.classList.add('in'),250+k*160)}));
+    if(s.hasAttribute('data-demo')) demo(s);
+  }
+  function go(n){
+    i=Math.max(0,Math.min(slides.length-1,n)); clear();
+    slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+    [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));
+    count.textContent=String(i+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+    title.textContent=slides[i].dataset.title;
+    history.replaceState(null,'','#'+(i+1));
+    enter(slides[i]);
+  }
+  addEventListener('keydown',e=>{
+    if(e.target.tagName==='SELECT')return;
+    if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(i+1)}
+    else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(i-1)}
+    else if(e.key==='Home')go(0); else if(e.key==='End')go(slides.length-1);
+    else if(/^[1-9]$/.test(e.key))go(+e.key-1);
+    else if(e.key.toLowerCase()==='r')enter(slides[i]);
+    else if(e.key.toLowerCase()==='h')document.body.classList.toggle('hide');
+    else if(e.key.toLowerCase()==='f')full();
+  });
+  go((parseInt(location.hash.slice(1))||1)-1);
+
+  // camera
+  const video=document.getElementById('video'), empty=document.getElementById('empty'), sel=document.getElementById('devices');
+  let stream;
+  async function cam(id){
+    try{
+      stream?.getTracks().forEach(t=>t.stop());
+      stream=await navigator.mediaDevices.getUserMedia({video:{deviceId:id?{exact:id}:undefined,width:{ideal:1920},height:{ideal:1080}},audio:false});
+      video.srcObject=stream; empty.style.display='none';
+      const devs=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput');
+      const cur=stream.getVideoTracks()[0].getSettings().deviceId;
+      sel.innerHTML=devs.map((d,k)=>`<option value="${d.deviceId}" ${d.deviceId===cur?'selected':''}>${d.label||'Camera '+(k+1)}</option>`).join('');
+    }catch(err){empty.style.display='grid';empty.firstElementChild.firstChild.textContent='Camera unavailable: '+err.message+'. '}
+  }
+  sel.onchange=()=>cam(sel.value);
+  document.getElementById('start').onclick=()=>cam();
+  document.getElementById('mirror').onclick=()=>document.getElementById('cam').classList.toggle('mirror');
+  const full=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+  document.getElementById('full').onclick=full;
+  cam();
+})();
+</script>
+</body>
+</html>

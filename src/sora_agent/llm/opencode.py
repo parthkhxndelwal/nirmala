@@ -2,7 +2,7 @@
 
 OpenCode gives you every provider you have signed in to (OpenCode Go/Zen,
 GitHub Copilot, OpenAI, Anthropic, local models...) behind one local server,
-so nirmala never handles provider API keys itself.
+so sora never handles provider API keys itself.
 
 * Text prompts use the stateless ``POST /api/experimental/generate``.
 * Prompts with images open a short-lived session with every tool permission
@@ -40,7 +40,7 @@ from typing import Any
 from ..errors import LLMError
 from .base import Completion, Image
 
-logger = logging.getLogger("nirmala.opencode")
+logger = logging.getLogger("sora_agent.opencode")
 
 DEFAULT_MODEL = "opencode-go/kimi-k3.1-pro"
 _READY_RE = re.compile(r"server listening on (\S+)")
@@ -62,7 +62,7 @@ def parse_model(model: str) -> dict[str, str]:
 
 def find_opencode_binary(explicit: str | None = None) -> str:
     """Locate the real ``opencode`` executable (npm shims resolved on Windows)."""
-    candidate = explicit or os.getenv("NIRMALA_OPENCODE_BIN") or shutil.which("opencode")
+    candidate = explicit or os.getenv("SORA_OPENCODE_BIN") or shutil.which("opencode")
     if not candidate:
         raise LLMError(
             "opencode is not installed. Install it (https://opencode.ai) and sign in, "
@@ -84,7 +84,7 @@ class _Server:
     """A spawned ``opencode serve`` process."""
 
     def __init__(self, binary: str, startup_timeout: float) -> None:
-        self.workdir = tempfile.mkdtemp(prefix="nirmala-opencode-")
+        self.workdir = tempfile.mkdtemp(prefix="sora-opencode-")
         port = _free_port()
         creationflags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
         self.proc = subprocess.Popen(
@@ -141,11 +141,11 @@ def _free_port() -> int:
 
 
 class OpenCodeClient:
-    """:class:`~nirmala.llm.LLMClient` backed by OpenCode.
+    """:class:`~sora_agent.llm.LLMClient` backed by OpenCode.
 
     Args:
         model: ``"provider/model"`` (optionally ``#variant``), e.g.
-            ``"opencode-go/kimi-k3.1-pro"``.  Defaults to ``NIRMALA_MODEL`` or
+            ``"opencode-go/kimi-k3.1-pro"``.  Defaults to ``SORA_MODEL`` or
             :data:`DEFAULT_MODEL`.
         base_url: A running server (``OPENCODE_SERVER_URL`` if unset).  When
             neither is given the client spawns one.
@@ -163,7 +163,7 @@ class OpenCodeClient:
         timeout: float = 120.0,
         startup_timeout: float = 60.0,
     ) -> None:
-        self.model = model or os.getenv("NIRMALA_MODEL") or DEFAULT_MODEL
+        self.model = model or os.getenv("SORA_MODEL") or DEFAULT_MODEL
         parse_model(self.model)
         self.timeout = timeout
         self._base_url = (base_url or os.getenv("OPENCODE_SERVER_URL") or "").rstrip("/") or None
@@ -253,7 +253,7 @@ class OpenCodeClient:
         session = self._request(
             "POST",
             "/api/session",
-            {"title": "nirmala", "model": ref, "permissions": _DENY_ALL},
+            {"title": "sora", "model": ref, "permissions": _DENY_ALL},
             timeout=timeout,
         )
         session_id = session["data"]["id"]

@@ -1,7 +1,7 @@
 """Rules: Python decorators, natural-language checks and declarative YAML.
 
-All three produce :class:`~nirmala.decisions.RuleOutcome` objects and can be
-mixed freely in one :class:`~nirmala.decisions.DecisionEngine`.
+All three produce :class:`~sora_agent.decisions.RuleOutcome` objects and can be
+mixed freely in one :class:`~sora_agent.decisions.DecisionEngine`.
 """
 
 from __future__ import annotations
@@ -422,11 +422,11 @@ def rules_from_config(items: Iterable[Mapping[str, Any]]) -> list[Rule]:
 
 
 def load_rules(source: str | Path) -> list[Rule]:
-    """Load rules from a YAML file path or YAML text (needs ``pip install nirmala[yaml]``)."""
+    """Load rules from a YAML file path or YAML text (needs ``pip install sora-agent[yaml]``)."""
     try:
         import yaml
     except ImportError as exc:  # pragma: no cover
-        raise ImportError("YAML rules need PyYAML: pip install 'nirmala[yaml]'") from exc
+        raise ImportError("YAML rules need PyYAML: pip install 'sora-agent[yaml]'") from exc
     text = (
         Path(source).read_text(encoding="utf-8")
         if isinstance(source, Path)

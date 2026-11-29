@@ -3,7 +3,7 @@ requires = ["hatchling>=1.25"]
 build-backend = "hatchling.build"
 
 [project]
-name = "nirmala"
+name = "sora-agent"
 dynamic = ["version"]
 description = "Grounded, verifiable document extraction: PDFs in, typed Pydantic models and an auditable verdict out."
 readme = "README.md"
@@ -50,23 +50,23 @@ dev = [
 docs = ["mkdocs-material>=9.5", "mkdocstrings[python]>=0.25"]
 
 [project.urls]
-Homepage = "https://nirmala.parth.engineer"
-Documentation = "https://nirmala.parth.engineer/docs/"
-Repository = "https://github.com/parthkhxndelwal/nirmala"
-Issues = "https://github.com/parthkhxndelwal/nirmala/issues"
-Changelog = "https://github.com/parthkhxndelwal/nirmala/blob/main/CHANGELOG.md"
+Homepage = "https://sora.parth.engineer"
+Documentation = "https://sora.parth.engineer/docs/"
+Repository = "https://github.com/parthkhxndelwal/sora-agent"
+Issues = "https://github.com/parthkhxndelwal/sora-agent/issues"
+Changelog = "https://github.com/parthkhxndelwal/sora-agent/blob/main/CHANGELOG.md"
 
 [project.scripts]
-nirmala = "nirmala.cli:main"
+sora = "sora_agent.cli:main"
 
 [tool.hatch.version]
-path = "src/nirmala/_version.py"
+path = "src/sora_agent/_version.py"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/nirmala"]
+packages = ["src/sora_agent"]
 
 [tool.hatch.build.targets.sdist]
-include = ["src/nirmala", "tests", "README.md", "LICENSE", "NOTICE", "CHANGELOG.md"]
+include = ["src/sora_agent", "tests", "README.md", "LICENSE", "NOTICE", "CHANGELOG.md"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

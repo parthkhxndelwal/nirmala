@@ -1,4 +1,4 @@
-"""How an application plugs its own logic into nirmala.
+"""How an application plugs its own logic into sora_agent.
 
 Passwords from your database, your own date/number rules, a domain post-processor,
 progress events into your logger, and a different model gateway.
@@ -9,8 +9,8 @@ from datetime import date, timedelta
 
 from pydantic import BaseModel
 
-import nirmala
-from nirmala import NormalizeContext, Normalizers, OpenAICompatibleClient, field
+import sora_agent
+from sora_agent import NormalizeContext, Normalizers, OpenAICompatibleClient, field
 
 log = logging.getLogger("myapp")
 
@@ -32,7 +32,7 @@ def policy_number(value, ctx: NormalizeContext):
 
 
 def us_dates(value, ctx):
-    return nirmala.parse_date(value, dayfirst=False)
+    return sora_agent.parse_date(value, dayfirst=False)
 
 
 def derive_end_date(record, document_text):
@@ -47,7 +47,7 @@ class Policy(BaseModel):
     end_date: date | None = field("End date")
 
 
-extractor = nirmala.Extractor(
+extractor = sora_agent.Extractor(
     llm=OpenAICompatibleClient("openai/gpt-5.6-luna", base_url="https://openrouter.ai/api"),
     passwords=PasswordStore(db={}),
     normalizers=Normalizers(by_field={"policy_number": policy_number}, by_type={date: us_dates}),

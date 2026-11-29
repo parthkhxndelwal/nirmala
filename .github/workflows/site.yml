@@ -1,7 +1,7 @@
 name: Site
 
 # Landing page (landing/) at the root and the MkDocs docs under /docs,
-# served by GitHub Pages at https://nirmala.parth.engineer
+# served by GitHub Pages at https://sora.parth.engineer
 on:
   push:
     branches: [main]
@@ -29,7 +29,7 @@ jobs:
       - run: mkdocs build --strict --site-dir _site/docs
       - run: |
           cp -r landing/. _site/
-          echo "nirmala.parth.engineer" > _site/CNAME
+          echo "sora.parth.engineer" > _site/CNAME
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:

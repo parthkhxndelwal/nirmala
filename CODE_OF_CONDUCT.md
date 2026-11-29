@@ -7,6 +7,6 @@ personal attacks and discriminatory language are not tolerated in issues, pull r
 discussions or any other project space.
 
 Report unacceptable behaviour privately through
-[GitHub's private vulnerability / report form](https://github.com/parthkhxndelwal/nirmala/security/advisories/new)
+[GitHub's private vulnerability / report form](https://github.com/parthkhxndelwal/sora-agent/security/advisories/new)
 or by contacting the maintainer through their GitHub profile. Reports are handled confidentially.
 Maintainers may remove, edit or reject contributions and may ban contributors who break this code.

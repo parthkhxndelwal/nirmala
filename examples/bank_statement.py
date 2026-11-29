@@ -9,8 +9,8 @@ from decimal import Decimal
 
 from pydantic import BaseModel
 
-import nirmala
-from nirmala import field
+import sora_agent
+from sora_agent import field
 
 
 class Transaction(BaseModel):
@@ -31,7 +31,7 @@ class Statement(BaseModel):
     )
 
 
-@nirmala.rule(field="closing_balance")
+@sora_agent.rule(field="closing_balance")
 def balances_reconcile(ctx):
     "Opening balance plus transactions must equal the closing balance"
     if ctx["opening_balance"] is None:
@@ -41,6 +41,6 @@ def balances_reconcile(ctx):
 
 
 if __name__ == "__main__":
-    ex = nirmala.Extractor(max_pages=10, max_chars=60000)
-    result = nirmala.Pipeline(ex, rules=[balances_reconcile]).run(sys.argv[1], Statement)
+    ex = sora_agent.Extractor(max_pages=10, max_chars=60000)
+    result = sora_agent.Pipeline(ex, rules=[balances_reconcile]).run(sys.argv[1], Statement)
     print(len(result.data.transactions), "transactions;", result.verdict.decision)

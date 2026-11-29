@@ -3,12 +3,12 @@ from decimal import Decimal
 import pytest
 from pydantic import BaseModel
 
-import nirmala
-from nirmala import DecisionEngine, Gate, Judge, NLRule, field, rule, rules_from_config
-from nirmala.decisions import compile_expr, evidence_for, load_rules
-from nirmala.decisions.judge import coerce_answer
-from nirmala.decisions.rules import RuleContext
-from nirmala.testing import FakeLLM
+import sora_agent
+from sora_agent import DecisionEngine, Gate, Judge, NLRule, field, rule, rules_from_config
+from sora_agent.decisions import compile_expr, evidence_for, load_rules
+from sora_agent.decisions.judge import coerce_answer
+from sora_agent.decisions.rules import RuleContext
+from sora_agent.testing import FakeLLM
 
 DOC = "Invoice No: INV-9\nDate: 14/03/2026\nSubtotal 100.00\nGST 18.00\nTotal 118.00"
 
@@ -163,19 +163,19 @@ def test_coerce_answer():
 
 def test_pipeline_end_to_end_uses_schema_critical_fields(invoice_pdf):
     llm = FakeLLM([{"number": "INV-2026-0042", "total": "1,18,000.00"}])
-    result = nirmala.extract(invoice_pdf, Bill, llm=llm, gate=Gate(field=80, average=90))
+    result = sora_agent.extract(invoice_pdf, Bill, llm=llm, gate=Gate(field=80, average=90))
     assert result.verdict.decision == "approve"
     assert set(result.verdict.field_confidence) == {"number", "total"}
 
 
 async def test_async_pipeline(invoice_pdf):
     llm = FakeLLM([{"number": "INV-2026-0042", "total": "999"}, {"answers": {"conf.total": 10}}])
-    result = await nirmala.aextract(invoice_pdf, Bill, llm=llm, gate=Gate())
+    result = await sora_agent.aextract(invoice_pdf, Bill, llm=llm, gate=Gate())
     assert result.verdict.decision == "review"
 
 
 async def test_arun_many_collects_errors(invoice_pdf):
-    pipe = nirmala.Pipeline(llm=FakeLLM(lambda p, i: {"number": "INV-2026-0042"}))
+    pipe = sora_agent.Pipeline(llm=FakeLLM(lambda p, i: {"number": "INV-2026-0042"}))
     results = await pipe.arun_many([invoice_pdf, b"not a pdf"], Bill, concurrency=2)
     assert results[0].data.number == "INV-2026-0042"
-    assert isinstance(results[1], nirmala.DocumentError)
+    assert isinstance(results[1], sora_agent.DocumentError)
